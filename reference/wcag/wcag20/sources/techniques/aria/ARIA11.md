@@ -1,0 +1,90 @@
+---
+source: wcag
+path: wcag20/sources/techniques/aria/ARIA11.xml
+type: technique
+---
+
+Using ARIA landmarks to identify regions of a page
+
+Technologies that support Accessible Rich Internet Applications (WAI-ARIA). 
+
+See  for general information on user agent support.
+
+Jaws V.11 and greater has complete support. 
+
+ChromeVox V.1 and greater has complete support 
+
+VoiceOver V.3 and greater supports all landmarks except “form”. 
+
+NVDA 2 supports all landmarks except it will not support navigation to “application” 
+
+Window Eyes as of V.7 does not support ARIA landmarks. 
+
+The purpose of this technique is to provide programmatic access to sections of a web page. Landmark roles (or "landmarks") programmatically identify sections of a page. Landmarks help assistive technology (AT) users orient themselves to a page and help them navigate easily to various sections of a page. 
+
+They also provide an easy way for users of assistive technology to skip over blocks of content that are repeated on multiple pages and notify them of programmatic structure of a page. For instance, if there is a common navigation menu found on every page, landmark roles (or "landmarks") can be used to skip over it and navigate from section to section. This will save assistive technology users and keyboard users the trouble and time of tabbing through a large amount of content to find what they are really after, much like a traditional "skip links" mechanism. (Refer to User Agent Notes above for specifics of AT support). A blind user who may be familiar with a news site's menu, and is only interested in getting to the top story could easily navigate to the "main" landmark, and bypass dozens of menu links. In another circumstance, a user who is blind may want to quickly find a navigation menu, and can do so by jumping to the navigation landmark. 
+
+Landmarks also can help sighted keyboard-only users navigate to sections of a page using a browser plugin. 
+
+Landmarks are inserted into the page using the role attribute on an element that marks the section. The value of the attribute is the name of the landmark. These role values are listed below: 
+
+banner: A region that contains the prime heading or internal title of a page. 
+
+complementary: Any section of the document that supports the main content, yet is separate and meaningful on its own. 
+
+contentinfo: A region that contains information about the parent document such as copyrights and links to privacy statements. 
+
+form: A region of the document that represents a collection of form-associated elements, some of which can represent editable values that can be submitted to a server for processing. 
+
+main: Main content in a document. In almost all cases a page will have only one role="main". 
+
+navigation: A collection of links suitable for use when navigating the document or related documents. 
+
+search: The search tool of a Web document. 
+
+application: A region declared as a web application, as opposed to a web document. (note: The role of application should only be used with caution because it gives a signal to screen reading software to turn off normal web navigation controls. Simple widgets should generally not be given the application role, nor should an entire web page be given the application role, unless it is not to be used at all like a web page, and not without much user testing with assistive technology.) 
+
+There are cases when a particular landmark role could be used more than once on a page, such as on primary and secondary navigation menus. In these cases, identical roles should be disambiguated from each other using a valid technique for labelling regions (see examples below). 
+
+Landmarks should supplement native semantic markup such as HTML headings, lists and other structural markup. Landmarks are interpretable by WAI-ARIA-aware assistive technologies and are not exposed by browsers directly to users. 
+
+It is a best practice to include ALL content on the page in landmarks, so that screen reader users who rely on them to navigate from section to section do not lose track of content. Simple landmarks
+
+The following example shows how landmarks might be added to an HTML4 or XHTML 1.0 document:A banner image and introductory title.......a list of links here ...  ... Ottawa is the capital of Canada .......an advertisement here...(c)The Freedom Company, 123 Freedom Way, Helpville, USAMultiple landmarks of the same type and aria-labelledby
+
+The following example shows a best practice of how landmarks might be added to an HTML4 or XHTML 1.0 document in situations where there are more than two of the same type of landmark on the same page. For instance, if a navigation role is used multiple times on a Web page, each instance may have a unique label specified using aria-labelledby: 
+## Institutional Links
+
+- ...a list of links here ...
+
+## Related topics
+
+- ...a list of links here ...
+Multiple landmarks of the same type and aria-label
+
+The following example shows a best practice of how landmarks might be added to an HTML4 or XHTML 1.0 document in situations where there are more than two of the same type of landmark on the same page, and there is no existing text on the page that can be referenced as the label.
+
+- ...a list of links here ...
+
+- ...a list of links here ...
+Search form
+
+The following example shows a search form with a "search" landmark. The search role typically goes on the form element or a div surrounding the form.search ... 
+
+WAI-ARIA Authoring Practices Guide
+
+Accessible Rich Internet Applications (WAI-ARIA) 1.0, Using WAI-ARIA Roles
+
+Accessible Rich Internet Applications (WAI-ARIA) 1.0, Supported States and Properties
+
+Enabling landmark-based keyboard navigation in Firefox
+
+Not All ARIA Widgets Deserve role="application"
+
+When Should You Use ARIA Role="Application"?
+
+Examine each element with a landmark role. 
+
+Examine whether the landmark role attribute is applied to the section of the page that corresponds with that role. (i.e., the "navigation" role is applied to a navigation section, the "main" role is applied to where the main content begins.) 
+
+#1 and #2 are true.

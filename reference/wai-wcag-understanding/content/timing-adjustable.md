@@ -1,0 +1,106 @@
+---
+source: wai-wcag-understanding
+path: content/timing-adjustable.html
+type: general
+---
+
+Understanding Success Criterion 2.2.1: Timing Adjustable
+
+*This Understanding document is not normative, which means it is [ not required to meet WCAG](about).*
+# Understanding SC 2.2.1:Timing Adjustable (Level A) 
+
+For each time limit that is set by the content, at least one of the following is true:
+
+**Turn off**
+: The user is allowed to turn off the time limit before encountering it; or
+
+**Adjust**
+: The user is allowed to adjust the time limit before encountering it over a wide range that is at least ten times the length of the default setting; or 
+
+**Extend**
+: The user is warned before time expires and given at least 20 seconds to extend the time limit with a simple action (for example, "press the space bar"), and the user is allowed to extend the time limit at least ten times; or 
+
+**Real-time Exception**
+: The time limit is a required part of a real-time event (for example, an auction), and no alternative to the time limit is possible; or 
+
+**Essential Exception**
+: The time limit is [essential](#dfn-essential) and extending it would invalidate the activity; or 
+
+**20 Hour Exception**
+: The time limit is longer than 20 hours.Note
+
+This success criterion helps ensure that users can complete tasks without unexpected changes in content or context that are a result of a time limit. This success criterion should be considered in conjunction with [Success Criterion 3.2.1](#on-focus), which puts limits on changes of content or context as a result of user action. 
+## Intent
+
+The intent of this Success Criterion is to ensure that users with disabilities are given adequate time to interact with Web content whenever possible. People with disabilities such as blindness, low vision, dexterity impairments, and cognitive limitations may require more time to read content or to perform functions such as filling out on-line forms. If Web functions are time-dependent, it will be difficult for some users to perform the required action before a time limit occurs. This may render the service inaccessible to them. Designing functions that are not time-dependent will help people with disabilities succeed at completing these functions. Providing options to disable time limits, customize the length of time limits, or request more time before a time limit occurs helps those users who require more time than expected to successfully complete tasks. These options are listed in the order that will be most helpful for the user. Disabling time limits is better than customizing the length of time limits, which is better than requesting more time before a time limit occurs. 
+
+Any process that happens without user initiation after a set time or on a periodic basis is a time limit. This includes partial or full updates of content (for example, page refresh), changes to content, or the expiration of a window of opportunity for a user to react to a request for input. 
+
+It also includes content that is advancing or updating at a rate beyond the user's ability to read and/or understand it. In other words, animated, moving or scrolling content introduces a time limit on a users ability to read content. 
+
+This success criterion is generally not applicable when the content repeats or is synchronized with other content, so long as the information and data is adjustable or otherwise under the control of the end user. Examples of time limits for which this success criterion is not applicable include scrolling text that repeats, captioning, and [carousels](http://https://www.w3.org/WAI/tutorials/carousels/). These are situations which do include time limits, but the content is still available to the user because it has controls for accessing it, as specified in [2.2.2 Pause, Stop, Hide](../../guidelines/sc/20/pause-stop-hide.html). 
+
+In some cases, however, it is not possible to change the time limit (for example, for an auction or other real-time event) and exceptions are therefore provided for those cases. 
+
+**Notes regarding server time limits**
+
+- Timed server redirects can be found below under Common Failures.
+- Non-timed server redirects (e.g., 3xx response codes) are not applicable because there is no time limit: they work instantly. 
+- This Success Criterion applies only to time limits that are set by the content itself. For example, if a time limit is included in order to address security concerns, it would be considered to have been set by the content because it is designed to be part of the presentation and interaction experience for that content. Time limits set externally to content, such as by the user agent or by factors intrinsic to the Internet are not under the author's control and not subject to WCAG conformance requirements. Time limits set by Web servers should be under the author's/organization's control and are covered. (Success Criteria [2.2.3](no-timing), [2.2.4](interruptions) and [2.2.5](re-authenticating) may also apply.) 
+- Ten times the default was chosen based on clinical experience and other guidelines. For example, if 15 seconds is allowed for a user to respond and hit a switch, 150 seconds would be sufficient to allow almost all users to hit a switch even if they had trouble. 
+- 20 seconds was also based on clinical experience and other guidelines. 20 seconds to hit 'any switch' is sufficient for almost all users including those with spasticity. Some would fail, but some would fail all lengths of time. A reasonable period for requesting more time is required since an arbitrarily long time can provide security risks to all users, including those with disabilities, for some applications. For example, with kiosks or terminals that are used for financial transactions, it is quite common for people to walk away without signing off. This leaves them vulnerable to those walking up behind them. Providing a long period of inactivity before asking, and then providing a long period for the person to indicate that they are present can leave terminals open for abuse. If there is no activity the system should ask if the user is there. It should then ask for an indication that a person is there ('hit any key') and then wait long enough for almost anyone to respond. For "hit any key," 20 seconds would meet this. If the person indicates that they are still present, the device should return the user to the exact condition that existed before it asked the question. 
+- 20 hours was chosen as an upper limit because it is longer than a full waking day. 
+
+In cases where timing is not an intrinsic requirement but giving users control over timed events would invalidate the outcome, a third party can control the time limits for the user (for example, granting double time on a test). 
+
+See also [2.2.3: No Timing](no-timing). 
+## Benefits
+
+- People with physical disabilities often need more time to react, to type and to complete activities. People with low vision need more time to locate things on screen and to read. People who are blind and using screen readers may need more time to understand screen layouts, to find information and to operate controls. People who have cognitive or language limitations need more time to read and to understand. People who are deaf and communicate in sign language may need more time to read information printed in text (which may be a second language for some). 
+- In circumstances where a sign-language interpreter may be relating audio content to a user who is deaf, control over time limits is also important. 
+- People with reading disabilities, cognitive limitations, and learning disabilities who may need more time to read or comprehend information can have additional time to read the information by pausing the content. 
+
+## Examples
+
+- A Web site uses a client side time limit to help protect users who may step away from their computer. After a period of inactivity the Web page asks if the user needs more time. If it doesn't get a response – it times out. 
+- A Web page has a field that automatically updates with the latest headlines in a rotating fashion. There is an interactive control that allows the user to extend the length of time between each update to as much as ten times the default. The control can be operated with either a mouse or a keyboard. 
+- A Web page includes an animation which includes text that appears and disappears throughout. In some cases, the text is scrolling across the screen and in others, it is only displayed for a short time before it fades into the background. The page includes a pause button so that users who have trouble reading the text before it disappears can read it. 
+- In an auction, there is a time limit on the amount of time a user has to submit a bid. Since the time limit applies to all users who want to bid on a particular item, it would be unfair to extend the time limit for any one particular user. Therefore, a time limit is required for this type of activity and no extension, adjustment, or deactivation of the time limit is required by this Success Criterion. 
+- An on-line ticket-purchasing site gives the user two minutes to confirm a purchase before the seats are returned to the general pool. Because tickets on such sites can sell out quickly, holding a ticket longer than that may invalidate the nature of the site, so this is a case in which the timing is essential and cannot be extended without invalidating the activity. However, the site does move as much of the process out of the time-critical period as possible, for instance allowing users to provide necessary information like name, payment method, etc., before entering the time-critical stage. 
+- A ticket-purchasing site allows the user two minutes to confirm purchase of selected seats, but warns the user when their time is almost out and allows the user to extend this time limit some number of times with a simple action such as clicking a "Extend time limit" button. 
+
+## Techniques
+
+Each numbered item in this section represents a technique or combination of techniques that the WCAG Working Group deems sufficient for meeting this Success Criterion. However, it is not necessary to use these particular techniques. For information on using other techniques, see [Understanding Techniques for WCAG Success Criteria](understanding-techniques), particularly the "Other Techniques" section. 
+### Sufficient Techniques
+
+Select the situation below that matches your content. Each situation includes techniques or combinations of techniques that are known and documented to be sufficient for that situation. 
+#### Situation A: If there are session time limits:
+
+1. [G133: Providing a checkbox on the first page of a multipart form that allows users to ask for longer session time limit or no session time limit](/techniques/general/G133)
+2. [G198: Providing a way for the user to turn the time limit off](/techniques/general/G198)
+
+#### Situation B: If a time limit is controlled by a script on the page:
+
+1. [G198: Providing a way for the user to turn the time limit off](/techniques/general/G198)
+2. [G180: Providing the user with a means to set the time limit to 10 times the default time limit](/techniques/general/G180)
+3. [SCR16: Providing a script that warns the user a time limit is about to expire](/techniques/client-side-script/SCR16)**AND**[SCR1: Allowing the user to extend the default time limit ](/techniques/client-side-script/SCR1)
+4. [SL21: Replacing A Silverlight Timed Animation With a Nonanimated Element](/techniques/silverlight/SL21)
+
+#### Situation C: If there are time limits on reading:
+
+1. [G4: Allowing the content to be paused and restarted from where it was paused](/techniques/general/G4)
+2. [G198: Providing a way for the user to turn the time limit off](/techniques/general/G198)
+3. [SCR33: Using script to scroll content, and providing a mechanism to pause it](/techniques/client-side-script/SCR33)
+4. [SCR36: Providing a mechanism to allow users to display moving, scrolling, or auto-updating text in a static window or area](/techniques/client-side-script/SCR36)
+
+### Failures
+
+The following are common mistakes that are considered failures of this Success Criterion by the WCAG Working Group. 
+
+- [F40: Failure due to using meta redirect with a time limit ](/techniques/failures/F40)
+- [F41: Failure of Success Criterion 2.2.1, 2.2.4, and 3.2.5 due to using meta refresh to reload the page](/techniques/failures/F41)
+- [F58: Failure of Success Criterion 2.2.1 due to using server-side techniques to automatically redirect pages after a time-out](/techniques/failures/F58)
+[ Back to Top ](#top)
+
+Please share your ideas, suggestions, or comments via e-mail to the publicly-archived list [group-ag-chairs@w3.org](mailto:group-ag-chairs@w3.org@w3.org?subject=Techniques) or via GitHub [E-mail](mailto:group-ag-chairs@w3.org@w3.org?subject=WCAG%20documents&body=[put%20comment%20here...])[Fork & Edit on GitHub](https://github.com/w3c/wcag/issues/)[New GitHub Issue](https://github.com/w3c/wcag/issues/new)

@@ -1,0 +1,152 @@
+---
+source: annotation-aria
+path: common/acknowledgements/aria-contributors.html
+type: general
+---
+
+#### Other ARIA contributors, commenters, and previously active participants
+
+- Shadi Abou-Zahra (W3C)
+- Jim Allan (TSB)
+- Jonny Axelsson (Opera Software)
+- David Baron (Mozilla Foundation)
+- Art Barstow (Nokia Corporation)
+- Simon Bates
+- Christy Blew (University of Illinois at Urbana-Champaign)
+- Chris Blouch (AOL)
+- Judy Brewer (W3C/MIT)
+- Mark Birbeck (Sidewinder Labs)
+- Sally Cain (Royal National Institute of Blind People (RNIB))
+- Gerardo Capiel (Benetech)
+- Ben Caldwell (Trace)
+- Sofia Celic-Li
+- Jaesik Chang (Samsung Electronics Co., Ltd.)
+- Alex Qiang Chen (University of Manchester)
+- Charles Chen (Google, Inc.)
+- Christian Cohrs
+- Deborah Dahl
+- Erik Dahlström (Opera Software)
+- Dimitar Denev (Frauenhofer Gesellschaft)
+- Micah Dubinko (Invited Expert)
+- Mandana Eibegger
+- Beth Epperson (Websense)
+- Fred Esch (IBM Corporation)
+- Donald Evans (AOL)
+- Steve Faulkner (The Paciello Group, LLC) 
+- Chris Fleizach (Apple Inc.)
+- Kelly Ford (Microsoft Corporation)
+- Geoff Freed (Invited Expert, NCAM)
+- Christopher Gallelo (Microsoft Corporation)
+- Billy Gregory (The Paciello Group, LLC)
+- Karl Groves (The Paciello Group, LLC)
+- Birkir Gunnarsson (Deque Systems, Inc.)
+- Kentarou Fukuda (IBM Corporation)
+- Bryan Garaventa
+- Guido Geloso
+- Ali Ghassemi
+- Alfred S. Gilman
+- Andres Gonzalez (Adobe Systems Inc.)
+- Scott González (JQuery Foundation)
+- James Graham
+- Georgios Grigoriadis (SAP AG)
+- Jeff Grimes (Oracle)
+- Loretta Guarino Reid (Google, Inc.)
+- Markus Gylling (DAISY Consortium)
+- Markku Hakkinen (Educational Testing Service)
+- Katie Haritos-Shea (Knowbility)
+- Barbara Hartel
+- James Hawkins (Google, Inc.)
+- Benjamin Hawkes-Lewis
+- Sean Hayes (Microsoft Corporation)
+- Mona Heath (University of Illinois at Urbana-Champaign)
+- Jan Heck
+- Shawn Henry
+- Tina Homboe
+- Nicholas Hoyt
+- John Hrvatin (Microsoft Corporation)
+- Takahiro Inada
+- Masayasu Ishikawa (W3C)
+- Jim Jewitt
+- Kenny Johar (Microsoft Corporation)
+- Shilpi Kapoor (BarrierBreak Technologies)
+- Masahiko Kaneko (Microsoft Corporation)
+- Marjolein Katsma
+- Susann Keohane (IBM Corporation)
+- George Kerscher (International Digital Publishing Forum)
+- Jason Kiss (Department of Internal Affairs, New Zealand Government)
+- Todd Kloots
+- Jamie Knight (British Broadcasting Corporation)
+- Johannes Koch
+- Gerard K. Cohen
+- Sam Kuper
+- Earl Johnson (Sun)
+- Jael Kurz
+- Rajesh Lal (Nokia Corporation)
+- Diego La Monica (International Webmasters Association / HTML Writers Guild (IWA-HWG))
+- Gez Lemon (International Webmasters Association / HTML Writers Guild (IWA-HWG))
+- Alex Li (SAP)
+- Chris Lilley
+- Thomas Logan (HiSoftware Inc.)
+- Brian Loh
+- William Loughborough (Invited Expert)
+- Linda Mao (Microsoft)
+- David MacDonald (Invited Expert, CanAdapt Solutions Inc.)
+- Carolyn MacLeod
+- Anders Markussen (Opera Software)
+- Krzysztof Maczyński 
+- Matthew May (Adobe Systems Inc.)
+- Mark McCarthy
+- Charles McCathie Nevile (Yandex)
+- Heather Migliorisi (Invited Expert)
+- Mary Jo Mueller (IBM Corporation)
+- Alexandre Morgaut (4D)
+- Ann Navarro (Invited Expert)
+- Joshue O Connor (Invited Expert, CFIT)
+- Artur Ortega (Microsoft Corporation)
+- Sailesh Panchang (Deque)
+- Lisa Pappas (Society for Technical Communication (STC))
+- Marta Pawlowlska (Samsung Electronics Co., Ltd.)
+- Dave Pawson (RNIB)
+- Steven Pemberton (CWI Amsterdam)
+- Simon Pieters (Opera Software)
+- Jean-Bernard Piot (4D)
+- David Poehlman, Simon Pieters (Opera Software)
+- Sarah Pulis (Media Access Australia)
+- T.V. Raman (Google, Inc.)
+- Jan Richards
+- Gregory Rosmaita (Invited Expert)
+- Tony Ross (Microsoft Corporation)
+- Alex Russell (Dojo Foundation) (
+- Mark Sadecki (Invited Expert)
+- Mario Sánchez Prada (Samsung Electronics Co., Ltd. and Gnome Foundation)
+- Martin Schaus (SAP AG)
+- Doug Schepers (W3C)
+- Cynthia Shelly (Microsoft Corporation) 
+- Joseph Scheuhammer (Invited Expert, Inclusive Design Research Centre, OCAD University) 
+- Matthias Schmitt 
+- Richard Schwerdtfeger (IBM, Knowbility)
+- Marc Silbey (Microsoft Corporation)
+- Leif Halvard Sili
+- Henri Sivonen (Mozilla)
+- Michael Smith (W3C)
+- Andi Snow-Weaver (IBM Corporation)
+- Ville Skyttä 
+- Henny Swan (BBC)
+- Neil Soiffer (Design Science)
+- Vitaly Sourikov
+- Mike Squillace (IBM)
+- Maciej Stachowiak (Apple Inc.)
+- Christophe Strobbe
+- Suzanne Taylor (Pearson plc)
+- Terrill Thompson
+- David Todd
+- Gregg Vanderheiden (Invited Expert, Trace)
+- Anne van Kesteren
+- Léonie Watson (The Paciello Group, LLC)
+- Wen He (Tencent)
+- Wu Wei (W3C / RITT)
+- Ryan Williams (Oracle)
+- Tom Wlodkowski
+- Sam White (Apple Inc.)
+- Marco Zehe (Mozilla Foundation)
+- Gottfried Zimmermann (Invited Expert, Access Technologies Group)
