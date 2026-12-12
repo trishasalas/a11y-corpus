@@ -27,3 +27,4 @@ public/pagefind
 .cache/
 exports/
 __pycache__/
+database/wcag.sqlite
