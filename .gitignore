@@ -23,3 +23,7 @@ pnpm-debug.log*
 # pagefind
 
 public/pagefind
+# curated-corpus build cache (pinned clones, see database/ingest/sources.toml)
+.cache/
+exports/
+__pycache__/

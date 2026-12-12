@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-Build wcag.sqlite from wcag2_2.json + arrm-wcag-sc.csv.
+Build the WCAG spine of wcag.sqlite from source/wcag2.2.json (+ the ARRM CSV
+when present).
 
 Source files are the truth; this DB is a regenerable build artifact.
-Re-run any time: it drops and rebuilds from scratch.
+Re-run any time: it drops and rebuilds from scratch. The curated-corpus layer
+(document / section / link / ...) is loaded on top by database/ingest/load.py,
+which calls build() first.
 """
 import json, csv, sqlite3, os, sys
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC  = os.environ.get("A11Y_SRC", HERE)          # where the json/csv live
-WCAG = os.path.join(SRC, "wcag2_2.json")
+ROOT = os.path.dirname(HERE)
+SRC  = os.environ.get("A11Y_SRC", os.path.join(ROOT, "source"))   # where the json/csv live
+WCAG = os.path.join(SRC, "wcag2.2.json")
 ARRM = os.path.join(SRC, "arrm-wcag-sc.csv")
 DB   = os.path.join(HERE, "wcag.sqlite")
 SCHEMA = os.path.join(HERE, "schema.sql")
@@ -20,10 +24,11 @@ VERSION_ORDER = ["2.0", "2.1", "2.2"]
 def min_version(versions):
     return min(versions, key=VERSION_ORDER.index)
 
-def build():
-    if os.path.exists(DB):
-        os.remove(DB)
-    con = sqlite3.connect(DB)
+def build(db_path=None, keep_connection=False):
+    db_path = db_path or DB
+    if os.path.exists(db_path):
+        os.remove(db_path)
+    con = sqlite3.connect(db_path)
     con.execute("PRAGMA foreign_keys = ON;")
     with open(SCHEMA) as f:
         con.executescript(f.read())
@@ -220,7 +225,9 @@ def build():
 
     arrm_scs = set()
     valid_scs = {row[0] for row in con.execute("SELECT sc_id FROM criterion")}
-    with open(ARRM, newline="") as f:
+    if not os.path.exists(ARRM):
+        print(f"warning: {ARRM} not found; sc_role left empty", file=sys.stderr)
+    with (open(ARRM, newline="") if os.path.exists(ARRM) else open(os.devnull)) as f:
         for row in csv.DictReader(f):
             scid = row["WCAG SC"].strip()
             arrm_scs.add(scid)
@@ -272,15 +279,18 @@ def build():
 
     # ---- provenance ----
     for art, note in [
-        ("wcag2_2.json", "Official W3C WCAG 2.2 JSON (principles tree + terms)."),
-        ("arrm-wcag-sc.csv", f"ARRM role matrix; covers {len(arrm_scs)} of {len(valid_scs)} SCs."),
+        ("wcag2.2.json", "Official W3C WCAG 2.2 JSON (principles tree + terms)."),
+        ("arrm-wcag-sc.csv", f"ARRM role matrix; covers {len(arrm_scs)} of {len(valid_scs)} SCs."
+                            if arrm_scs else "ARRM role matrix; NOT LOADED (file absent)."),
     ]:
         con.execute("INSERT INTO source_meta (artifact,note,loaded_at) VALUES (?,?,?)",
                     (art, note, now))
 
     con.commit()
+    if keep_connection:
+        return con
     con.close()
-    print("built:", DB)
+    print("built spine:", db_path)
 
 if __name__ == "__main__":
     build()

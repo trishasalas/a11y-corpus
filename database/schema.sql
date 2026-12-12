@@ -173,11 +173,102 @@ CREATE TABLE source_meta (
     loaded_at  TEXT
 );
 
--- ---------- ARIA Rules ----------
+-- ============================================================
+--  Curated corpus layer (spec: docs/superpowers/specs/2026-10-04-wcag-corpus-design.md)
+--  Verbatim W3C documents, sectioned, with link spans and relations.
+--  Everything here is a regenerable build artifact of database/ingest/.
+-- ============================================================
 
-CREATE TABLE source_meta (
-    id         INTEGER PRIMARY KEY AUTOINCREMENT,
-    artifact   TEXT,                   -- 'wcag2_2.json' | 'arrm-wcag-sc.csv'
-    note       TEXT,
-    loaded_at  TEXT
+CREATE TABLE document (
+    doc_id       TEXT PRIMARY KEY,  -- 'technique:F65', 'understanding:non-text-content',
+                                    -- 'spec:sc:1.1.1', 'spec:term:dfn-text-alternative', 'act:23a2a8'
+    doc_type     TEXT NOT NULL,     -- spec-sc | spec-term | understanding | technique | act-rule
+    ring         INTEGER NOT NULL,  -- 1 core | 2 evaluative | 3 implementation | 4 educational
+    normative    INTEGER NOT NULL DEFAULT 0,  -- 1 only for spec-sc / spec-term
+    status       TEXT NOT NULL,     -- current | obsolete | draft | proposed
+    title        TEXT,
+    url          TEXT,              -- canonical public URL (attribution)
+    source_repo  TEXT NOT NULL,
+    source_path  TEXT NOT NULL,
+    source_sha   TEXT NOT NULL,
+    sc_id        TEXT REFERENCES criterion(sc_id),   -- primary subject, if any
+    tech_id      TEXT REFERENCES technique(tech_id)  -- primary subject, if any
 );
+
+CREATE TABLE section (
+    section_id  INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id      TEXT NOT NULL REFERENCES document(doc_id),
+    ord         INTEGER NOT NULL,
+    anchor      TEXT,               -- source id as written: 'intent', 'procedure'
+    kind        TEXT NOT NULL,      -- brief | intent | benefits | examples | description
+                                    -- | applicability | expectation | tests | related
+                                    -- | resources | body | ...
+    heading     TEXT,
+    text        TEXT NOT NULL,      -- verbatim prose rendered to clean Markdown;
+                                    -- links rendered as anchor text only (no URLs)
+    raw_html    TEXT NOT NULL       -- untouched source fragment
+);
+CREATE INDEX section_doc ON section(doc_id, ord);
+
+CREATE TABLE link (
+    link_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    section_id   INTEGER NOT NULL REFERENCES section(section_id),
+    anchor_text  TEXT NOT NULL,
+    href         TEXT NOT NULL,     -- raw, as written in source
+    target_kind  TEXT NOT NULL,     -- term | sc | technique | understanding | aria
+                                    -- | act | document | external | unresolved
+    target_id    TEXT,              -- 'dfn-keyboard-interface', '2.1.1', 'H37', a doc_id, or NULL
+    gloss        TEXT,              -- title= attribute when present
+    char_start   INTEGER NOT NULL,  -- span in section.text
+    char_end     INTEGER NOT NULL
+);
+CREATE INDEX link_section ON link(section_id);
+CREATE INDEX link_target ON link(target_kind, target_id);
+
+-- Structural (non-inline) relations. technique<->SC stays in technique_sc.
+CREATE TABLE doc_relation (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id       TEXT NOT NULL REFERENCES document(doc_id),
+    target_kind  TEXT NOT NULL,     -- sc | technique | aria | document
+    target_id    TEXT NOT NULL,
+    relation     TEXT NOT NULL,     -- explains | tests | implements | defines | documents
+    detail       TEXT               -- e.g. ACT 'secondary: less strict than this rule...'
+);
+CREATE INDEX doc_relation_doc ON doc_relation(doc_id);
+
+-- ACT rule test cases: the passed / failed / inapplicable examples each rule
+-- ships with. Verbatim. This is the raw material for a benchmark.
+CREATE TABLE act_test_case (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    doc_id       TEXT NOT NULL REFERENCES document(doc_id),
+    outcome      TEXT NOT NULL,     -- passed | failed | inapplicable
+    ord          INTEGER NOT NULL,  -- Example N within its outcome
+    description  TEXT,              -- the sentence(s) explaining why
+    language     TEXT,              -- html | svg | css | ...
+    code         TEXT,              -- the fenced test case
+    url          TEXT               -- hosted testcase page, when present
+);
+
+-- W3C's own alternate names for glossary terms, from <dfn data-lt="..."> in
+-- guidelines/terms/. Used to resolve href-less <a>term</a> references and to
+-- drive surface matching. kind: 'name' (the dfn text) | 'lt' (data-lt synonym).
+CREATE TABLE term_alias (
+    term_id  TEXT NOT NULL REFERENCES term(id),
+    alias    TEXT NOT NULL,            -- lowercased
+    kind     TEXT NOT NULL,
+    PRIMARY KEY (term_id, alias)
+);
+
+-- DERIVED. Never W3C text. Built after load from link + surface matching.
+CREATE TABLE term_mention (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    term_kind    TEXT NOT NULL,     -- glossary | aria
+    term_id      TEXT NOT NULL,     -- 'dfn-keyboard-interface' | 'role:button'
+    section_id   INTEGER NOT NULL REFERENCES section(section_id),
+    char_start   INTEGER NOT NULL,
+    char_end     INTEGER NOT NULL,
+    linked       INTEGER NOT NULL,  -- 1 = from an expert link, 0 = surface match
+    provenance   TEXT NOT NULL DEFAULT 'derived'
+);
+CREATE INDEX term_mention_term ON term_mention(term_kind, term_id);
+CREATE INDEX term_mention_section ON term_mention(section_id);

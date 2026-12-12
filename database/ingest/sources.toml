@@ -1,0 +1,15 @@
+# Pinned upstream sources for the curated corpus.
+# fetch.py clones each repo into .cache/sources/<name> at the given SHA.
+# Bump a SHA deliberately; the validation report records which SHAs built the DB.
+
+[[source]]
+name = "wcag"
+repo = "https://github.com/w3c/wcag.git"
+sha  = "1c963c2e30c429e04071ce0d4d564f2382642d29"
+note = "WCAG 2.2 guidelines, Understanding documents, and Techniques (ring 1)"
+
+[[source]]
+name = "wcag-act-rules"
+repo = "https://github.com/w3c/wcag-act-rules.git"
+sha  = "72ae72097aefab2842a9a93279656dcb2e1ab312"
+note = "Published ACT rules with test cases (ring 2)"
