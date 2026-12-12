@@ -1,21 +1,76 @@
-# Database Design
+# Database
 
-Four files ready to open in DBeaver:
+`wcag.sqlite` is a regenerable build artifact. Source files and pinned upstream
+repos are the truth; nothing in the database is edited by hand.
 
-1. **`wcag.sqlite`** — the database. Open it in DBeaver and the ER diagram will draw the whole spine for you: principle → guideline → criterion, with situation, technique, technique_sc, technique_group, term, role, sc_role, criterion_version, and convention all FK'd in. 15 tables, foreign keys clean.
+```
+python3 ingest/load.py          # fetch sources at pinned SHAs, rebuild everything, validate
+python3 ingest/load.py --no-fetch
+python3 ingest/fetch.py --check # are the cached sources at the SHAs in sources.toml?
+python3 ingest/validate.py      # re-run checks, rewrite validation_report.md
+```
 
-2. **`schema.sql`** — the table definitions, heavily commented with *why* each modeling decision was made (the normativity-is-structural note, the version-literal-not-derived note, the two-kinds-of-situation split). This is your traceability record for the schema itself.
+Design: `../docs/superpowers/specs/2026-10-04-wcag-corpus-design.md`.
 
-3. **`build_db.py`** — the loader. It drops and rebuilds from the source files, so it's a regenerable artifact, not a precious snapshot. The source files (`wcag2_2.json`, `arrm-wcag-sc.csv`) stay the truth; this just flattens them. Parameterized inserts throughout — no hand-built SQL strings, no escaping bombs.
+## Layers
 
-4. **`queries.sql`** — starter queries: coverage checks, the 4.1.1 exception made visible, the ARRM gap, the AND-compositions, and a seed query that frames your three pilot SCs as evaluation-pair material.
+**Spine** — `build_db.py` from `../source/wcag2.2.json` (the published W3C
+`wcag.json`) and `../source/arrm-wcag-sc.csv`. principle → guideline →
+criterion, with situation, criterion_note, criterion_version, technique
+(ID + title), technique_sc, technique_group, term, role, sc_role, convention,
+source_meta. The modeling decisions are commented in `schema.sql`: normativity
+is structural; version applicability is literal, not derived; the normative
+`situation` rows and the non-normative `technique_group` situations are kept
+apart on purpose.
 
-## A few things worth knowing as you open it:
+**Documents** — `ingest/` loads verbatim W3C text on top of the spine:
 
-The **expert-judgment columns are stubbed and empty** — `technique_sc.failure_authority`, `technique_sc.force`. That's the deliberate second pass we talked about: now that you can *see* the failures in DBeaver, you can decide how much of that force/authority rating is worth doing, against real rows instead of in the abstract.
+| doc_type | ring | from | one document per |
+|---|---|---|---|
+| `spec-sc`, `spec-term` | 1 | `wcag2.2.json` | success criterion / glossary term (normative) |
+| `understanding` | 1 | `w3c/wcag` `understanding/` | SC, plus the topic pages (conformance, intro, …) |
+| `technique` | 1 | `w3c/wcag` `techniques/` | technique, including obsolete ones (`status='obsolete'`) |
+| `act-rule` | 2 | `w3c/wcag-act-rules` `content/rules/` | rule (`index.md` → current, else `proposed.md` → proposed) |
 
-The **code/intent/test content isn't here yet** — this file is the spec *skeleton* (criteria, situations, technique references, terms, roles). The technique *leaf* content — actual HTML/CSS examples, Test procedures, Intent prose — lives in the Understanding and Technique pages we fetched earlier, and that's the next scrape, keyed by the `tech_id` values already sitting in the `technique` table. The skeleton-first order was the right call: every example you pull next has a real `sc_id`/`tech_id` to FK against.
+Each document is split into ordered `section` rows (`kind` = brief, intent,
+description, tests, expectation, …) holding both the untouched `raw_html` and
+`text` rendered to clean Markdown by one shared renderer. Every hyperlink in the
+source becomes a `link` row with `char_start`/`char_end` into `section.text`
+and a resolved `(target_kind, target_id)`: `term`, `sc`, `technique`,
+`understanding`, `act`, `aria`, `document`, `external`, or `unresolved`. The
+span invariant — `text[char_start:char_end] == anchor_text` — is asserted for
+every link at build time.
 
-And because the build is a regenerable artifact: if you spot something you'd model differently once it's in front of you in DBeaver, the fix goes in `build_db.py` or the source files, and you re-run — never edit rows in the GUI, or the artifact and the source drift apart. The database is the window; the scripts are the workbench.
+`doc_relation` holds structural (non-inline) relations: understanding *explains*
+SC, ACT rule *tests* SC / technique, spec document *defines* SC / term.
+`act_test_case` holds every passed / failed / inapplicable example from every
+rule, with its code and its hosted test-page URL.
 
-You've got a real relational database of WCAG now — the thing that was forming in your head three hours ago, made concrete and queryable. Open it up and poke at it. I'm curious what the ER diagram looks like to you, and whether seeing 1.1.1's six situations as actual rows changes how you're thinking about the evaluation format.
+`term_alias` holds W3C's own alternate names for each glossary term, from
+`<dfn data-lt="...">` in `guidelines/terms/` (plurals, hyphenations, synonyms).
+
+**Derived** — `term_mention` is never W3C text. `linked=1` rows are expert
+references to glossary terms: the `<a href="…#dfn-x">` links in the SC text and
+definitions, and the href-less `<a>term</a>` markup W3C authors use in
+Understanding and technique pages (the published site resolves those by text at
+build time; the ingest does the same). `linked=0` rows are case-insensitive
+whole-word surface matches of each term's names and aliases across all sections
+(noisy for short terms like *text* and *target*; filter by term or by `linked`
+as the question requires).
+
+## Known limits
+
+- Authors mark glossary references in Understanding and technique pages
+  sparingly (about 145 across all pages), so most term mentions are surface
+  matches (`linked=0`), not expert links.
+- `technique` documents exist for 133 techniques that are not in `wcag2.2.json`
+  (93 obsolete, the rest unassociated with any SC); their `tech_id` is NULL.
+- The ARRM CSV in `../source/` was reconstructed from the previous database
+  build, not re-exported from W3C; `sc_role` carries several codes per role
+  for some SCs and should be checked against upstream before it is relied on.
+- Rings 3–4 (ARIA spec, APG, html-aria, WAI tutorials) and the exports in §6 of
+  the spec are not implemented yet.
+
+`validation_report.md` is rewritten on every build and is the record of what a
+given build contains: document counts by ring/type/status, section kinds,
+coverage gaps, link resolution, ACT coverage per SC, and term exposure.
