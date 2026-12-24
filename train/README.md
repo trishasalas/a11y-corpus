@@ -1,0 +1,30 @@
+# Training
+
+Trains models on the curated corpus. Reads `exports/corpus_plain.jsonl`
+(from `database/export.py`) and never changes it.
+
+```
+pip install -r train/requirements.txt
+python3 database/ingest/load.py && python3 database/export.py   # build the DB and the plain export
+python3 train/prepare.py                                         # tokenize -> train/data/pythia
+python3 train/toy.py --config train/configs/toy-smoke.json       # 3-minute CPU smoke run
+python3 train/toy.py                                             # 49M-param toy model, ~75 min on CPU
+python3 train/prepare.py --tokenizer allenai/OLMo-1B-0724-hf --out train/data/olmo
+python3 train/olmo_cpt.py --smoke                                # checks the OLMo path on CPU, no download
+python3 train/olmo_cpt.py                                        # real run, needs a GPU: see PLAN-olmo1b.md
+```
+
+| file | what it does |
+|---|---|
+| `prepare.py` | export → `train.bin` / `heldout.bin` (uint16 ids, end-of-text after each document) + `meta.json` with real token counts per document. The export's `split` field picks the file, so every model is scored on the same 34 held-out documents. |
+| `loop.py` | shared loop: random blocks, AdamW, warmup + cosine, grad accumulation, full held-out eval; one JSON line per eval in `metrics.jsonl`. |
+| `toy.py` | a small GPT-NeoX (Pythia architecture) from scratch; saves a Hugging Face folder, `run.json`, `samples.txt`. |
+| `olmo_cpt.py` | continued pretraining of OLMo 1B (full fine-tune). Step 0 is the base model's held-out loss. |
+| `configs/` | `toy-smoke.json`, `toy.json`, `olmo1b.json`; override any key with `--set key=value`. |
+
+Tokenizer: Pythia's (GPT-NeoX-20B BPE), as the spec asks. OLMo 1B uses the same
+BPE plus three PII placeholder tokens, and ends documents with id 50279 instead
+of 0, so prepare a separate `train/data/olmo` for it; `olmo_cpt.py` refuses data
+tokenized with the wrong end-of-text id.
+
+`data/` and `runs/` are gitignored.
