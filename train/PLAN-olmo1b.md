@@ -50,7 +50,9 @@ states, plus a few GB of activations with checkpointing.
 | Apple Silicon, MPS | needs 48 GB+ unified memory (fp32 only) | roughly 1 to 2 hours |
 | 16 GB GPU or Mac | no full fine-tune | would need LoRA, not written yet |
 
-Any single rented GPU (Hugging Face Jobs, Colab, RunPod, Lambda) works; the run
+Colab: `train/colab.ipynb` does all of this on an A100 or L4 runtime (Colab Pro);
+the free T4 has 16 GB and no bf16, so it can only run the toy model. Any other
+single rented GPU (Hugging Face Jobs, RunPod, Lambda) works too; the run
 is short, so per-hour cost matters more than speed.
 
 ## How to run
