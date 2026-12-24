@@ -183,6 +183,7 @@ CREATE TABLE document (
     doc_id       TEXT PRIMARY KEY,  -- 'technique:F65', 'understanding:non-text-content',
                                     -- 'spec:sc:1.1.1', 'spec:term:dfn-text-alternative', 'act:23a2a8'
     doc_type     TEXT NOT NULL,     -- spec-sc | spec-term | understanding | technique | act-rule
+                                    -- | aria-spec | apg | apg-example | html-aria
     ring         INTEGER NOT NULL,  -- 1 core | 2 evaluative | 3 implementation | 4 educational
     normative    INTEGER NOT NULL DEFAULT 0,  -- 1 only for spec-sc / spec-term
     status       TEXT NOT NULL,     -- current | obsolete | draft | proposed
@@ -191,6 +192,8 @@ CREATE TABLE document (
     source_repo  TEXT NOT NULL,
     source_path  TEXT NOT NULL,
     source_sha   TEXT NOT NULL,
+    license      TEXT NOT NULL,     -- 'W3C Document License'; APG example code is under the
+                                    -- W3C Software License (see load.LICENSE)
     sc_id        TEXT REFERENCES criterion(sc_id),   -- primary subject, if any
     tech_id      TEXT REFERENCES technique(tech_id)  -- primary subject, if any
 );
@@ -231,7 +234,7 @@ CREATE TABLE doc_relation (
     doc_id       TEXT NOT NULL REFERENCES document(doc_id),
     target_kind  TEXT NOT NULL,     -- sc | technique | aria | document
     target_id    TEXT NOT NULL,
-    relation     TEXT NOT NULL,     -- explains | tests | implements | defines | documents
+    relation     TEXT NOT NULL,     -- explains | tests | implements | defines | documents | maps
     detail       TEXT               -- e.g. ACT 'secondary: less strict than this rule...'
 );
 CREATE INDEX doc_relation_doc ON doc_relation(doc_id);
@@ -271,4 +274,14 @@ CREATE TABLE term_mention (
     provenance   TEXT NOT NULL DEFAULT 'derived'
 );
 CREATE INDEX term_mention_term ON term_mention(term_kind, term_id);
+
+-- DERIVED, curated. Terms whose name is an everyday word ('content', 'text',
+-- 'role', 'button'), so their surface matches (linked=0) mostly are not uses
+-- of the defined sense. Exposure counts report them separately; expert links
+-- (linked=1) are unaffected. The list lives in ingest/load.py (GENERIC_TERMS).
+CREATE TABLE term_generic (
+    term_kind    TEXT NOT NULL,     -- glossary | aria
+    term_id      TEXT NOT NULL,
+    PRIMARY KEY (term_kind, term_id)
+);
 CREATE INDEX term_mention_section ON term_mention(section_id);

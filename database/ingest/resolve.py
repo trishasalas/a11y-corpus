@@ -27,7 +27,7 @@ ARIA_HOSTS = ("www.w3.org/TR/wai-aria", "www.w3.org/TR/wai-aria-1.", "w3c.github
 class Resolver:
     def __init__(self, slug_to_sc: dict, known_terms: set, known_techs: set,
                  known_rules: set | None = None, guideline_ids: set | None = None,
-                 term_aliases: dict | None = None):
+                 term_aliases: dict | None = None, aria_names: set | None = None):
         self.slug_to_sc = slug_to_sc
         self.term_aliases = term_aliases or {}   # lowercased name/synonym -> term id
         self.guideline_ids = guideline_ids or set()
@@ -40,6 +40,7 @@ class Resolver:
         self.known_techs = {t.upper() for t in known_techs}
         self.known_rules = known_rules or set()
         self.aria_fragments = set()
+        self.aria_names = aria_names or set()   # {'role:button', 'attr:aria-pressed'}
 
     # ------------------------------------------------------------------
     def resolve(self, href: str, doc_type: str | None = None,
@@ -50,7 +51,9 @@ class Resolver:
             key = re.sub(r"\s+", " ", (anchor_text or "").lower().strip())
             tid = self.term_aliases.get(key)
             return ("term", tid) if tid else ("unresolved", None)
-        if h == "#" or h == "...":
+        if h == "#":
+            return ("document", "#")         # a placeholder link to the page itself
+        if h == "...":
             return ("unresolved", None)
         h = h.replace("{{ trUrl }}", "https://www.w3.org/TR/WCAG22/")
         h = h.replace("{{ techniquesUrl }}", "https://www.w3.org/WAI/WCAG22/Techniques/")
@@ -94,6 +97,12 @@ class Resolver:
                 return ("document", "techniques:index")
             if re.search(r"/WCAG2?\d?/?Understanding/?$", path, re.I):
                 return ("document", "understanding:index")
+            m = re.search(r"/WAI/ARIA/apg/(patterns|practices)/([a-z0-9-]+)/(?:examples/([A-Za-z0-9_-]+)/)?$", path)
+            if m:
+                kind, name, ex = m.groups()
+                if ex:
+                    return ("document", f"apg:example:{name}/{ex}")
+                return ("document", f"apg:{kind[:-1]}:{name}")
             if any(a in (host + path) for a in ARIA_HOSTS) or "/TR/wai-aria" in path:
                 return self._aria(frag)
             if "/TR/accname" in path or "/TR/html-aam" in path or "/TR/core-aam" in path:
@@ -163,8 +172,10 @@ class Resolver:
     def _aria(self, frag):
         if not frag:
             return ("external", None)
-        if frag.startswith("aria-"):
-            return ("aria", f"attr:{frag}")
         if frag.startswith("dfn-"):
             return ("aria", f"aria:{frag}")
-        return ("aria", f"role:{frag}")
+        target = f"attr:{frag}" if frag.startswith("aria-") else f"role:{frag}"
+        if self.aria_names and target not in self.aria_names:
+            # a section of the ARIA spec (#global_states, #namecalculation), not a definition
+            return ("document", f"aria-spec:#{frag}")
+        return ("aria", target)

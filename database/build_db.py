@@ -267,12 +267,15 @@ def build(db_path=None, keep_connection=False):
          "violating the success criterion text is. Failure techniques document common ways "
          "the SC is failed but are themselves non-normative.",
          "WCAG structural rule"),
-        ("arrm-2.2-gap",
-         "The ARRM role mapping predates WCAG 2.2 and does not assign roles for the nine "
-         "2.2-era criteria (e.g. 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7-3.3.9). Absence of an "
-         "ARRM row for these is a coverage gap, not a statement that no role is responsible.",
-         "derived"),
     ]
+    missing = sorted(valid_scs - arrm_scs)
+    if arrm_scs and missing:
+        conventions.append((
+            "arrm-gap",
+            f"The ARRM role mapping does not assign roles for {len(missing)} criteria "
+            f"({', '.join(missing)}). Absence of an ARRM row is a coverage gap, not a "
+            "statement that no role is responsible.",
+            "derived"))
     for topic, text, source in conventions:
         con.execute("INSERT INTO convention (topic,text,source) VALUES (?,?,?)",
                     (topic, text, source))
@@ -280,7 +283,8 @@ def build(db_path=None, keep_connection=False):
     # ---- provenance ----
     for art, note in [
         ("wcag2.2.json", "Official W3C WCAG 2.2 JSON (principles tree + terms)."),
-        ("arrm-wcag-sc.csv", f"ARRM role matrix; covers {len(arrm_scs)} of {len(valid_scs)} SCs."
+        ("arrm-wcag-sc.csv", f"ARRM role matrix (w3c/wai-arrm _data/arrm/arrm-wcag-sc.csv @ "
+                             f"4588dadf9add); covers {len(arrm_scs & valid_scs)} of {len(valid_scs)} SCs."
                             if arrm_scs else "ARRM role matrix; NOT LOADED (file absent)."),
     ]:
         con.execute("INSERT INTO source_meta (artifact,note,loaded_at) VALUES (?,?,?)",

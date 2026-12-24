@@ -132,6 +132,22 @@ def _lang_of(tag):
     return ""
 
 
+def guess_lang(code: str) -> str:
+    """Language for a <pre> with no language class (most WCAG technique examples).
+    A heuristic, not W3C's label: html | css | javascript | actionscript | text."""
+    c = code.strip()
+    if re.search(r"^\s*(?:import (?:fl|flash|mx|com)\.|package\b)|\bflash\.accessibility\b", c, re.M):
+        return "actionscript"
+    if c.startswith(("<", "&lt;")) or re.search(r"</?[a-z][a-z0-9]*(?:\s[^<>]*)?>", c[:400], re.I):
+        return "html"
+    if re.search(r"^[^{}\n]*\{[^{}]*:[^{}]*;?[^{}]*\}", c, re.M) and \
+            not re.search(r"\b(?:function|var|let|const|return)\b|=>", c):
+        return "css"
+    if re.search(r"\b(?:function|var|let|const|document\.|window\.|addEventListener)\b|=>", c):
+        return "javascript"
+    return "text"
+
+
 def _walk(node, w: _Writer):
     if isinstance(node, Comment):
         return
@@ -145,7 +161,7 @@ def _walk(node, w: _Writer):
         return
 
     if name == "pre":
-        lang = _lang_of(node)
+        lang = _lang_of(node) or guess_lang(node.get_text())
         w.block_break()
         w._flush_block()
         w.prefix(f"```{lang}\n")
