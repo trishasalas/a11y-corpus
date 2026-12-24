@@ -1,0 +1,6 @@
+beautifulsoup4
+lxml
+markdown-it-py
+PyYAML
+tokenizers<1
+pytest
