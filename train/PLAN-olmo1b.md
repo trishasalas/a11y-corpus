@@ -10,9 +10,10 @@ Status: draft, 2026-12-24. Hardware not chosen yet, so this targets one 24 to
 GPT-NeoX-20B BPE, the same vocabulary as the Pythia tokenizer the spec names, so
 token counts and the toy model stay comparable. Alternatives:
 
-- `allenai/OLMo-1B-hf` (Feb 2024): same tokenizer, and publishes many
-  intermediate training checkpoints as revisions, which suits the spec's
-  interpretability use (set `"revision"` in the config).
+- `allenai/OLMo-1B-hf` (Feb 2024): same tokenizer, and publishes about 330
+  intermediate training checkpoints as revisions, from 4B tokens on. Start from
+  one with `olmo_cpt.py --revision step20000-tokens83B`; `CHECKPOINTS.md` says
+  which to try and why. The July 2024 model has no such checkpoints.
 - OLMo 2 1B: a different, 100k-token vocabulary. It would need `prepare.py` to
   write uint32 ids and would break comparability with Pythia counts. Not v1.
 
