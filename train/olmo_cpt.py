@@ -34,6 +34,7 @@ def main(argv=None):
 
     from transformers import AutoModelForCausalLM, OlmoConfig, OlmoForCausalLM
     if a.smoke:
+        cfg.pop("epochs", None); cfg.pop("warmup_ratio", None)
         cfg.update(out_dir=cfg["out_dir"] + "-smoke", block_size=128, batch_size=2, grad_accum=2,
                    max_steps=6, warmup_steps=2, eval_every=3, eval_max_blocks=8, gradient_checkpointing=True)
         model = OlmoForCausalLM(OlmoConfig(vocab_size=50304, hidden_size=128, intermediate_size=512,

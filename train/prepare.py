@@ -49,6 +49,23 @@ def load_tokenizer(name):
     return encode_batch, eos, tok.get_vocab_size(), name
 
 
+def merge_chunks(rows):
+    """Exports may split long documents into chunks (fields chunk/chunks). Training
+    streams whole documents, so rejoin a document's chunks in order; the model's
+    block size, not the export's chunking, decides the windows."""
+    by_doc, order = {}, []
+    for r in rows:
+        if r["doc_id"] not in by_doc:
+            by_doc[r["doc_id"]] = []; order.append(r["doc_id"])
+        by_doc[r["doc_id"]].append(r)
+    out = []
+    for d in order:
+        parts = sorted(by_doc[d], key=lambda r: r.get("chunk") or 0)
+        rec = dict(parts[0]); rec["text"] = "\n\n".join(p["text"] for p in parts)
+        out.append(rec)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--export", default=os.path.join(ROOT, "exports", "corpus_plain.jsonl"))
@@ -62,7 +79,7 @@ def main(argv=None):
         sys.exit(f"{a.export} not found. Build it first:\n"
                  "  python3 database/ingest/load.py && python3 database/export.py")
     raw = open(a.export, "rb").read()
-    rows = [json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()]
+    rows = merge_chunks([json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()])
     encode_batch, eos, vocab, desc = load_tokenizer(a.tokenizer)
     if a.eos_id is not None:
         eos = a.eos_id

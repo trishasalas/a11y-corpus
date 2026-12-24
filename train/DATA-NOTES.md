@@ -4,6 +4,12 @@ Checked 2026-12-24 against `exports/corpus_plain.jsonl` built from `curate` @ c7
 (wcag @ 1c963c2e, wcag-act-rules @ 72ae7209), default flags (rings 1-2, status current).
 These are reports for whoever owns the export; the training code does not work around them.
 
+**Update, same day:** the database thread reports problems 1 to 4 fixed on branch
+`claude/project-thread-qozida` (not yet merged into `curate`): template tags expanded,
+a Techniques section rebuilt from `technique_sc`, the duplicate seizures page skipped, and
+proposed ACT rules plus ring 3 (ARIA) exported by default. Its export is 1,217 documents,
+1,825 chunks, 1,581,960 tokens. Re-check these numbers after it merges.
+
 ## Size
 
 765 documents, 2.78M chars, **670,064 Pythia tokens** (4.15 chars/token).

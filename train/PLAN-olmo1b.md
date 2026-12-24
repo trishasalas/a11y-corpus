@@ -21,17 +21,19 @@ token counts and the toy model stay comparable. Alternatives:
 The plain export, rings 1 and 2, current status: 765 documents, 670k Pythia
 tokens (649k train, 21k held-out in 34 documents). Measured chars per token is
 4.15, so the export's "~chars/4" estimate is close. ARIA (ring 3) is being added
-in another thread; re-run `export.py` and `prepare.py` when it lands, and the
-token budget below scales with it.
+in another thread. Its pending export (rings 1-3, proposed ACT rules included,
+template tags fixed) is 1,217 documents and about 1.58M tokens, split into
+2,048-token chunks; `prepare.py` rejoins each document's chunks before training.
+Re-run `export.py` and `prepare.py` when it lands; the step count follows the data.
 
 ## Settings (`configs/olmo1b.json`)
 
 | setting | value | why |
 |---|---|---|
 | block size | 2048 | OLMo 1B's original context; most documents fit (63 of 765 are longer and get split across blocks) |
-| tokens per step | 32,768 (4 × 2048 × accum 4) | about 20 steps per epoch, enough steps for warmup and decay |
-| steps | 60 (≈3 epochs) | small domain corpus; watch held-out loss and stop earlier if it turns up |
-| learning rate | 2e-5 peak, 6 warmup steps, cosine to 2e-6 | the usual range for continued pretraining of an already-decayed model is 1e-5 to 5e-5 |
+| tokens per step | 32,768 (4 × 2048 × accum 4) | 20 to 50 steps per epoch, enough for warmup and decay |
+| epochs | 3 (60 steps at 0.67M tokens, about 145 at 1.58M) | small domain corpus; watch held-out loss and stop earlier if it turns up |
+| learning rate | 2e-5 peak, warmup over the first 10% of steps, cosine to 2e-6 | the usual range for continued pretraining of an already-decayed model is 1e-5 to 5e-5 |
 | weight decay | 0 | short run on a finished model |
 | precision | fp32 weights and AdamW states, bf16 autocast | stable at low learning rates |
 | gradient checkpointing | on | keeps activations small enough for 24 GB |
@@ -41,7 +43,7 @@ token budget below scales with it.
 Memory for a full fine-tune: about 19 GB for weights, gradients and AdamW
 states, plus a few GB of activations with checkpointing.
 
-| hardware | fits? | rough time for 60 steps (≈2M tokens) |
+| hardware | fits? | rough time for 3 epochs of 0.67M tokens (double it for 1.58M) |
 |---|---|---|
 | A100 / H100 40 to 80 GB | comfortably | under 10 minutes |
 | A10G / L4 / RTX 4090 24 GB | tight; use `--set batch_size=2 grad_accum=8` | 15 to 30 minutes |
@@ -71,5 +73,5 @@ Step 0 in `metrics.jsonl` is the base model's held-out loss, the number to beat.
 - Save the best checkpoint by held-out loss, not only the last one.
 - The held-out set is 34 documents, mostly techniques; a per-doc-type breakdown
   would make the loss easier to read.
-- Data issues listed in `train/DATA-NOTES.md` should be fixed in the export
-  before the real run.
+- Wait for the database thread's export fixes (see `train/DATA-NOTES.md`) to
+  merge into `curate` before the real run.
