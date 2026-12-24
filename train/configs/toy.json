@@ -1,0 +1,17 @@
+{
+  "_comment": "Small GPT-NeoX from scratch. 49M params (30M without the input embedding); 800 steps is ~10 epochs, about 75 minutes on a 4-core CPU, minutes on a GPU.",
+  "data_dir": "train/data/pythia",
+  "out_dir": "train/runs/toy",
+  "model": {"d_model": 384, "n_layers": 6, "n_heads": 6},
+  "block_size": 512,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "max_steps": 800,
+  "warmup_steps": 50,
+  "lr": 6e-4,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 100,
+  "log_every": 20,
+  "seed": 0
+}
