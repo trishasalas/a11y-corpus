@@ -18,6 +18,7 @@ python3 train/toy.py                                             # 49M-param toy
 python3 train/prepare.py --tokenizer allenai/OLMo-1B-0724-hf --out train/data/olmo
 python3 train/olmo_cpt.py --smoke                                # checks the OLMo path on CPU, no download
 python3 train/olmo_cpt.py                                        # real run, needs a GPU: see PLAN-olmo1b.md
+python3 train/olmo_cpt.py --revision step20000-tokens83B         # start from an early OLMo checkpoint: see CHECKPOINTS.md
 ```
 
 | file | what it does |
@@ -26,6 +27,7 @@ python3 train/olmo_cpt.py                                        # real run, nee
 | `loop.py` | shared loop: random blocks, AdamW, warmup + cosine, grad accumulation, full held-out eval; one JSON line per eval in `metrics.jsonl`. |
 | `toy.py` | a small GPT-NeoX (Pythia architecture) from scratch; saves a Hugging Face folder, `run.json`, `samples.txt`. |
 | `olmo_cpt.py` | continued pretraining of OLMo 1B (full fine-tune). Step 0 is the base model's held-out loss. |
+| `CHECKPOINTS.md` | which early OLMo 1B checkpoints exist, when models learn grammar, and which to try. |
 | `colab.ipynb` | the Colab notebook: clone, build the corpus, tokenize, train both models, plot, sample. |
 | `configs/` | `toy-smoke.json`, `toy.json`, `olmo1b.json`; override any key with `--set key=value`. |
 
