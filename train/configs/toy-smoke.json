@@ -1,0 +1,18 @@
+{
+  "_comment": "Tiny CPU smoke run: proves the pipeline end to end, not a useful model.",
+  "data_dir": "train/data/pythia",
+  "out_dir": "train/runs/toy-smoke",
+  "model": {"d_model": 128, "n_layers": 2, "n_heads": 4},
+  "block_size": 256,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "max_steps": 300,
+  "warmup_steps": 30,
+  "lr": 1e-3,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 50,
+  "eval_max_blocks": 84,
+  "log_every": 25,
+  "seed": 0
+}

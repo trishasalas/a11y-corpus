@@ -1,0 +1,102 @@
+{
+  "parameters": {
+    "rings": [
+      1,
+      2,
+      3
+    ],
+    "status": [
+      "current",
+      "proposed"
+    ],
+    "context_tokens": 2048,
+    "pack_rule": "greedy fill; a new cluster opens a new pack when the open one is >= half full",
+    "split": "sha1(doc_id) % 100 < 5 -> heldout"
+  },
+  "tokenizer": {
+    "file": "database/tokenizer/gpt-neox-20b-olmo.json",
+    "sha256": "ca35d8727a533bb6639bf4781ae72b9fda00e6969a76260cf99644479abf1177"
+  },
+  "sources": [
+    {
+      "repo": "w3c/aria",
+      "sha": "7c5538393f1653df2170e16c5912f1e4ba4bc71b"
+    },
+    {
+      "repo": "w3c/aria-practices",
+      "sha": "cd214bd34a458293874367971d546c7c08c0e5d7"
+    },
+    {
+      "repo": "w3c/html-aria",
+      "sha": "9fd6a745b6be74dc17d24197ba3cf9c056f12e81"
+    },
+    {
+      "repo": "w3c/wcag",
+      "sha": "1c963c2e30c429e04071ce0d4d564f2382642d29"
+    },
+    {
+      "repo": "w3c/wcag-act-rules",
+      "sha": "72ae72097aefab2842a9a93279656dcb2e1ab312"
+    }
+  ],
+  "documents": 1217,
+  "chunks": 1825,
+  "tokens": 1581960,
+  "heldout_tokens": 84066,
+  "packs": 1021,
+  "clusters": 232,
+  "pack_fill": 0.7566,
+  "by_doc_type": {
+    "act-rule": {
+      "documents": 87,
+      "chunks": 382,
+      "tokens": 527462
+    },
+    "apg": {
+      "documents": 38,
+      "chunks": 68,
+      "tokens": 76036
+    },
+    "apg-example": {
+      "documents": 76,
+      "chunks": 292,
+      "tokens": 400739
+    },
+    "aria-spec": {
+      "documents": 151,
+      "chunks": 151,
+      "tokens": 65368
+    },
+    "html-aria": {
+      "documents": 139,
+      "chunks": 139,
+      "tokens": 14391
+    },
+    "spec-sc": {
+      "documents": 86,
+      "chunks": 86,
+      "tokens": 10210
+    },
+    "spec-term": {
+      "documents": 101,
+      "chunks": 101,
+      "tokens": 10219
+    },
+    "technique": {
+      "documents": 433,
+      "chunks": 448,
+      "tokens": 309633
+    },
+    "understanding": {
+      "documents": 106,
+      "chunks": 158,
+      "tokens": 167902
+    }
+  },
+  "files": {
+    "exports/corpus_plain.jsonl": "28950f0d142f0a77d0cd87bd1ec9244969b3b04f1cc759f2bcc816edc259535d",
+    "exports/corpus_packed.jsonl": "1552abb268b9aff1822b667f3f0446ec4339e5945bbf2698a9f55d1e495f82aa",
+    "exports/term_exposure.csv": "4d41cbbbd6dd5ce4e52775f0fcdef0872d2c8bddabc7d662816bb119097aae11"
+  },
+  "term_exposure_rows": 1541
+}

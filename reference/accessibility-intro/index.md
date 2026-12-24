@@ -1,23 +1,4 @@
----
-source: accessibility-intro
-path: index.html
-type: general
----
-
-Accessibility - W3C
-# [](/)W3C
-
 # Accessibility
-
-- On this page → 
-- [why](#case)• 
-- [what](#examples)• 
-- [how](#doit)• 
-- [learn more](#learnmore)• 
-- [wai](#wai)• 
-- [current status of specifications](#specifications) and [groups](#w3c_groups)
-
-> 
 
 The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.**Tim Berners-Lee, W3C Director and inventor of the World Wide Web**
 
@@ -28,14 +9,6 @@ Thus **the impact of disability is radically changed on the Web because the Web 
 **Accessibility is essential for developers and organizations that want to create high quality websites and web tools, and not exclude people from using their products and services.**
 
 The mission of the [Web Accessibility Initiative (WAI)](#wai) is to lead the Web to its full potential to be accessible, enabling people with disabilities to participate equally on the Web.
-
-See below for:
-
-- [why: the case for web accessibility](#case)
-- [what: examples of web accessibility](#examples)
-- [how: make your website and web tools accessible](#doit)
-- [learn more](#learnmore)
-- [Web Accessibility Initiative (WAI) at W3C](#wai)
 
 ## []()Why: The Case for Web Accessibility 
 
@@ -134,14 +107,3 @@ These [W3C Groups](/Consortium/activities) are working on the related specificat
 - [Tips for Getting Started](https://www.w3.org/WAI/gettingstarted/tips/index)
 - [Web Accessibility Tutorials](http://https://www.w3.org/WAI/tutorials/)
 - [More resources…](/WAI/Resources/)
-
-## Logos
-
-- [WCAG 2](http://www.w3.org/WAI/WCAG2-Conformance.html)
-
-## Acknowledgments
-
-Editors: Shawn Lawton Henry and Liam McGee. Contributors: Shadi Abou-Zahra, Andrew Arch, James Green, Alan Chuter, Sylvie Duchateau, Jack Welsh, William Loughborough, Catherine Roy, Sharron Rush, Yeliz Yesilada, and other [participants](http://www.w3.org/WAI/EO/EOWG-members) of the Education and Outreach Working Group ([EOWG](http://www.w3.org/WAI/EO/)).
-## Footer Navigation
-
-Copyright © 2016 W3C ® ([MIT](http://www.csail.mit.edu/), [ERCIM](http://www.ercim.eu/), [Keio](http://www.keio.ac.jp/), [Beihang](http://ev.buaa.edu.cn/)) [Usage policies apply](/Consortium/Legal/ipr-notice).
