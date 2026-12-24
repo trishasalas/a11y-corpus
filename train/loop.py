@@ -65,6 +65,10 @@ def train(model, cfg, data_dir, out_dir, device, dtype=torch.float32, log=print)
     train_tok, held_tok = load_tokens(data_dir, "train"), load_tokens(data_dir, "heldout")
     block, bs, accum = cfg["block_size"], cfg["batch_size"], cfg.get("grad_accum", 1)
     tokens_per_step = block * bs * accum
+    if cfg.get("epochs"):  # size the run from the data, so a bigger export needs no config edit
+        cfg["max_steps"] = max(1, math.ceil(cfg["epochs"] * len(train_tok) / tokens_per_step))
+    if cfg.get("warmup_ratio") is not None:
+        cfg["warmup_steps"] = max(1, round(cfg["warmup_ratio"] * cfg["max_steps"]))
     log(f"train {len(train_tok):,} tokens, heldout {len(held_tok):,}; {tokens_per_step:,} tokens/step, "
         f"{cfg['max_steps']} steps = {cfg['max_steps'] * tokens_per_step / len(train_tok):.2f} epochs")
     decay = [p for n, p in model.named_parameters() if p.requires_grad and p.dim() >= 2]
