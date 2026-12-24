@@ -1,0 +1,5 @@
+# Training side of the curated corpus. Python 3.10+.
+torch>=2.3
+transformers>=4.45,<5
+tokenizers>=0.20,<1     # tokenizers 1.x changed its Python API
+numpy

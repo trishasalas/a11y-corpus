@@ -1,0 +1,20 @@
+{
+  "_comment": "Continued pretraining of OLMo 1B (July 2024) on ~0.67M corpus tokens. 32k tokens/step, ~20 steps per epoch, 3 epochs. See train/PLAN-olmo1b.md.",
+  "model": "allenai/OLMo-1B-0724-hf",
+  "revision": null,
+  "data_dir": "train/data/olmo",
+  "out_dir": "train/runs/olmo1b-cpt",
+  "block_size": 2048,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "max_steps": 60,
+  "warmup_steps": 6,
+  "lr": 2e-5,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.0,
+  "grad_clip": 1.0,
+  "gradient_checkpointing": true,
+  "eval_every": 10,
+  "log_every": 1,
+  "seed": 0
+}
