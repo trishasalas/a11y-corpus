@@ -83,6 +83,7 @@ def documents(ctx):
         m = FRONT.match(text)
         fm = yaml.safe_load(m.group(1)) if m else {}
         body = text[m.end():] if m else text
+        body = re.sub(r"\{%-?\s*include_relative\s+[^%]*%\}", "", body)   # Jekyll version-history partial
         meta = fm.get("rule_meta", {}) or {}
         if fm.get("deprecated") or meta.get("deprecated"):
             status = "obsolete"

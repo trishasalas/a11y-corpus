@@ -27,7 +27,12 @@ import fetch as fetchmod             # noqa: E402
 from render import render            # noqa: E402
 from resolve import Resolver         # noqa: E402
 
-ADAPTERS = ["wcag_spec", "wcag_understanding", "wcag_technique", "act"]
+DOC_LICENSE = "W3C Document License"
+CODE_LICENSE = "W3C Document License (prose); W3C Software License (code)"
+LICENSE = {"apg-example": CODE_LICENSE}    # by doc_type; everything else is DOC_LICENSE
+
+ADAPTERS = ["wcag_spec", "wcag_understanding", "wcag_technique", "act",
+            "aria_spec", "apg", "html_aria"]
 
 
 @dataclass
@@ -41,6 +46,8 @@ class Context:
     obsolete_scs: set = field(default_factory=set)
     tech_doc_ids: set = field(default_factory=set)   # every techniques/<tech>/<ID>.html upstream
     term_aliases: dict = field(default_factory=dict) # lowercased name/synonym -> term id
+    aria_names: set = field(default_factory=set)     # 'role:button', 'attr:aria-pressed' (ARIA spec)
+    sc_techniques: dict = field(default_factory=dict) # sc_id -> [(relation_type, tech_id, title, technology)]
 
     def source_dir(self, name):
         return os.path.join(fetchmod.CACHE, name)
@@ -64,6 +71,17 @@ def make_context(con):
         if re.match(r"^[A-Z]+\d+$", tid):
             ctx.tech_doc_ids.add(tid)
     ctx.term_aliases = load_term_aliases(con, ctx)
+    for sc, rel, tid, title, tech in con.execute("""
+            SELECT ts.sc_id, ts.relation_type, ts.tech_id, t.title, t.technology
+            FROM technique_sc ts JOIN technique t USING(tech_id)
+            WHERE t.is_placeholder = 0 ORDER BY ts.id"""):
+        lst = ctx.sc_techniques.setdefault(sc, [])
+        if not any(r == rel and x == tid for r, x, _, _ in lst):
+            lst.append((rel, tid, title, tech))
+    aria_index = os.path.join(ctx.source_dir("aria"), "index.html")
+    if os.path.isfile(aria_index):
+        from adapters.aria_common import aria_names
+        ctx.aria_names = aria_names(open(aria_index, encoding="utf-8").read())
     return ctx
 
 
@@ -93,7 +111,8 @@ def load_term_aliases(con, ctx):
 def load_documents(con, ctx):
     guideline_ids = {g for (g,) in con.execute("SELECT id FROM guideline")}
     resolver = Resolver(ctx.slug_to_sc, ctx.known_terms, ctx.known_techs | ctx.tech_doc_ids,
-                        guideline_ids=guideline_ids, term_aliases=ctx.term_aliases)
+                        guideline_ids=guideline_ids, term_aliases=ctx.term_aliases,
+                        aria_names=ctx.aria_names)
     counts = {}
     for name in ADAPTERS:
         mod = importlib.import_module(f"adapters.{name}")
@@ -101,10 +120,11 @@ def load_documents(con, ctx):
         for doc in mod.documents(ctx):
             con.execute(
                 "INSERT INTO document (doc_id,doc_type,ring,normative,status,title,url,"
-                "source_repo,source_path,source_sha,sc_id,tech_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                "source_repo,source_path,source_sha,license,sc_id,tech_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (doc.doc_id, doc.doc_type, doc.ring, doc.normative, doc.status, doc.title,
                  doc.url, doc.source_repo, doc.source_path,
-                 ctx.sha(doc.source_repo.split("/")[1]), doc.sc_id, doc.tech_id))
+                 ctx.sha(doc.source_repo.split("/")[1]), LICENSE.get(doc.doc_type, DOC_LICENSE),
+                 doc.sc_id, doc.tech_id))
             for ord_, sec in enumerate(doc.sections):
                 r = render(sec.raw_html)
                 if not r.text.strip():
@@ -134,6 +154,71 @@ def load_documents(con, ctx):
         counts[name] = n
         print(f"  {name:20s} {n:5d} documents")
     return counts
+
+
+# Glossary terms named by an everyday English word. Judgement call, kept short
+# and explicit; technical single words (viewport, captions, CAPTCHA) are not here.
+GENERIC_TERMS = {
+    "dfn-content", "dfn-text", "dfn-role", "dfn-technologies", "dfn-name", "dfn-labels",
+    "dfn-targets", "dfn-states", "dfn-audio", "dfn-video", "dfn-section", "dfn-conform",
+    "dfn-presentation", "dfn-flashes", "dfn-regions", "dfn-mechanism", "dfn-functionality",
+    "dfn-structure", "dfn-processes", "dfn-pause", "dfn-relationships", "dfn-live",
+    "dfn-essential", "dfn-blinking", "dfn-perimeter", "dfn-emergency", "dfn-normative",
+    "dfn-informative",
+}
+# ARIA roles that share their name with an HTML element: `button` in backticks
+# is as often the element as the role, so these are flagged generic too.
+HTML_ELEMENT_ROLES = {"article", "blockquote", "button", "caption", "code", "dialog", "figure",
+                      "form", "img", "input", "link", "main", "mark", "menu", "meter", "option",
+                      "search", "section", "strong", "table", "time"}
+# ARIA role names that are everyday words are matched only where the text marks
+# them as code (`button`) or as a role ("button role", "role of button").
+ROLE_CONTEXT = r"(?:`{n}`|\b{n}\s+roles?\b|\broles?\s+(?:of\s+)?{n}\b)"
+
+
+def derive_aria_mentions(con, aria_names):
+    """
+    term_kind='aria'. linked=1: links resolved to ('aria', role:x | attr:x).
+    linked=0: aria-* attribute names anywhere outside fenced code (they are
+    unambiguous), and role names only in a code or 'role' context (ROLE_CONTEXT).
+    """
+    con.execute("""
+        INSERT INTO term_mention (term_kind, term_id, section_id, char_start, char_end, linked)
+        SELECT 'aria', target_id, section_id, char_start, char_end, 1
+        FROM link WHERE target_kind = 'aria' AND target_id NOT LIKE 'aria:%'""")
+    linked = {}
+    for tid, sid, s, e in con.execute(
+            "SELECT term_id, section_id, char_start, char_end FROM term_mention "
+            "WHERE linked=1 AND term_kind='aria'"):
+        linked.setdefault(sid, []).append((s, e))
+    attrs = sorted((n[5:] for n in aria_names if n.startswith("attr:")), key=len, reverse=True)
+    roles = sorted((n[5:] for n in aria_names if n.startswith("role:")), key=len, reverse=True)
+    attr_pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, attrs)) + r")(?![\w-])") if attrs else None
+    role_pats = [(r, re.compile(ROLE_CONTEXT.format(n=re.escape(r)), re.I)) for r in roles]
+    rows = []
+    for sid, text in con.execute("SELECT section_id, text FROM section"):
+        masked = re.sub(r"```.*?```", lambda m: " " * len(m.group(0)), text, flags=re.S)
+        taken = linked.get(sid, [])
+        def free(s, e):
+            return not any(ls < e and s < le for ls, le in taken)
+        if attr_pat:
+            for m in attr_pat.finditer(masked):
+                if free(m.start(1), m.end(1)):
+                    rows.append(("aria", f"attr:{m.group(1)}", sid, m.start(1), m.end(1), 0))
+        for r, pat in role_pats:
+            for m in pat.finditer(masked):
+                i = masked.lower().find(r, m.start(), m.end())
+                s, e = i, i + len(r)
+                if free(s, e):
+                    rows.append(("aria", f"role:{r}", sid, s, e, 0))
+    con.executemany(
+        "INSERT INTO term_mention (term_kind, term_id, section_id, char_start, char_end, linked) "
+        "VALUES (?,?,?,?,?,?)", rows)
+    con.executemany("INSERT INTO term_generic (term_kind, term_id) VALUES (?, ?)",
+                    [("glossary", t) for t in sorted(GENERIC_TERMS)] +
+                    [("aria", f"role:{r}") for r in sorted(HTML_ELEMENT_ROLES)
+                     if f"role:{r}" in aria_names])
+    return len(rows)
 
 
 def derive_term_mentions(con):
@@ -196,7 +281,9 @@ def main(argv):
     with con:
         load_documents(con, ctx)
         n = derive_term_mentions(con)
-        print(f"  term_mention         {n:5d} surface matches derived")
+        print(f"  term_mention         {n:5d} glossary surface matches derived")
+        n = derive_aria_mentions(con, ctx.aria_names)
+        print(f"  term_mention         {n:5d} ARIA surface matches derived")
     con.commit()
     con.close()
     print("validate:")

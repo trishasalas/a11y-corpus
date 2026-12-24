@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html><body>
+<!-- excerpt of w3c/aria index.html -->
+<dl><dt><dfn data-export="">Widget</dfn></dt>
+          <dd>
+            <p>
+              Discrete user interface <a class="termref" href="#dfn-object">object</a> with which the user can interact. Widgets range from simple objects that have one value or operation (e.g., check
+              boxes and menu items), to complex objects that contain many managed sub-objects (e.g., trees and grids).
+            </p>
+          </dd></dl>
+<div class="role" id="button">
+          <rdef>button</rdef>
+          <div class="role-description">
+            <p>An input that allows for user-triggered actions when clicked or pressed. See related <rref>link</rref>.</p>
+            <p>
+              Buttons are mostly used for discrete actions. Standardizing the appearance of buttons enhances the user's recognition of the <a>widgets</a> as buttons and allows for a more compact
+              display in toolbars.
+            </p>
+            <p>
+              Buttons support the optional <a>attribute</a> <sref>aria-pressed</sref>. Buttons with a non-empty <sref>aria-pressed</sref> attribute are toggle buttons. When
+              <sref>aria-pressed</sref> is <code>true</code> the button is in a "pressed" <a>state</a>, when <sref>aria-pressed</sref> is <code>false</code> it is not pressed. If the attribute is not
+              present, the button is a simple command button.
+            </p>
+          </div>
+          <table class="def">
+            <caption>
+              Characteristics:
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Characteristic</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="role-abstract-head" scope="row">Is Abstract:</th>
+                <td class="role-abstract"> </td>
+              </tr>
+              <tr>
+                <th class="role-parent-head" scope="row">Superclass Role:</th>
+                <td class="role-parent"><rref>command</rref></td>
+              </tr>
+              <tr>
+                <th class="role-children-head" scope="row">Subclass Roles:</th>
+                <td class="role-children">Placeholder</td>
+              </tr>
+              <tr>
+                <th class="role-base-head" scope="row">Base Concept:</th>
+                <td class="role-base"><code>&lt;[^button^]&gt;</code> in HTML</td>
+              </tr>
+              <tr>
+                <th class="role-related-head" scope="row">Related Concepts:</th>
+                <td class="role-related">
+                  <rref>link</rref>
+                </td>
+              </tr>
+              <tr>
+                <th class="role-scope-head" scope="row">Required Accessibility Parent Roles:</th>
+                <td class="role-scope"> </td>
+              </tr>
+              <tr>
+                <th class="role-mustcontain-head" scope="row">Allowed Accessibility Child Roles:</th>
+                <td class="role-mustcontain"> </td>
+              </tr>
+              <tr>
+                <th class="role-required-properties-head">Required States and Properties:</th>
+                <td class="role-required-properties"> </td>
+              </tr>
+              <tr>
+                <th class="role-properties-head" scope="row">Supported States and Properties:</th>
+                <td class="role-properties">
+                  <ul>
+                    <li><sref>aria-disabled</sref></li>
+                    <li><pref>aria-haspopup</pref></li>
+                    <li><sref>aria-expanded</sref></li>
+                    <li><sref>aria-pressed</sref></li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th class="role-inherited-head" scope="row">Inherited States and Properties:</th>
+                <td class="role-inherited">Placeholder</td>
+              </tr>
+              <tr>
+                <th class="role-namefrom-head" scope="row">Name From:</th>
+                <td class="role-namefrom">
+                  <ul>
+                    <li>contents</li>
+                    <li>author</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <th class="role-namerequired-head" scope="row">Accessible Name Required:</th>
+                <td class="role-namerequired">True</td>
+              </tr>
+              <tr>
+                <th class="role-namerequired-inherited-head" scope="row">Inherits Name Required:</th>
+                <td class="role-namerequired-inherited"> </td>
+              </tr>
+              <tr>
+                <th class="role-childpresentational-head" scope="row">Children Presentational:</th>
+                <td class="role-childpresentational">True</td>
+              </tr>
+              <tr>
+                <th class="role-presentational-inherited-head" scope="row">Inherits Presentational:</th>
+                <td class="role-presentational-inherited"> </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+<div class="state" id="aria-pressed">
+          <sdef>aria-pressed</sdef>
+          <div class="state-description">
+            <p><a>Indicates</a> the current "pressed" <a>state</a> of toggle buttons. See related <sref>aria-checked</sref> and <sref>aria-selected</sref>.</p>
+            <p>
+              Toggle buttons require a full press-and-release cycle to change their value. Activating it once changes the value to <code>true</code>, and activating it another time changes the value
+              back to <code>false</code>. A value of <code>mixed</code> means that the values of more than one item controlled by the button do not all share the same value. If the <a>attribute</a> is
+              not present, the button is not a toggle button.
+            </p>
+            <p>
+              The <sref>aria-pressed</sref> attribute is similar but not identical to the <sref>aria-checked</sref> attribute. Operating systems support <code>pressed</code> on buttons and
+              <code>checked</code> on checkboxes.
+            </p>
+          </div>
+          <table class="def">
+            <caption>
+              Characteristics:
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Characteristic</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="state-related-head" scope="row">Related Concepts:</th>
+                <td class="state-related"> </td>
+              </tr>
+              <tr>
+                <th class="state-applicability-head" scope="row">Used in Roles:</th>
+                <td class="state-applicability">Placeholder</td>
+              </tr>
+              <tr>
+                <th class="state-descendants-head" scope="row">Inherits into Roles:</th>
+                <td class="state-descendants">Placeholder</td>
+              </tr>
+              <tr>
+                <th class="state-value-head" scope="row">Value:</th>
+                <td class="state-value"><a href="#valuetype_tristate">tristate</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="def">
+            <caption>
+              Values:
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Value</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="value-name" scope="row">false</th>
+                <td class="value-description">The element supports being pressed but is not currently pressed.</td>
+              </tr>
+              <tr>
+                <th class="value-name" scope="row">mixed</th>
+                <!-- make sure this value remains synced with its counterpart in #aria-checked -->
+                <td class="value-description">Indicates a mixed mode value for a tri-state toggle button.</td>
+              </tr>
+              <tr>
+                <th class="value-name" scope="row">true</th>
+                <td class="value-description">The element is pressed.</td>
+              </tr>
+              <tr>
+                <th class="value-name" scope="row"><strong class="default">undefined (default)</strong></th>
+                <td class="value-description">The element does not support being pressed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+</body></html>
