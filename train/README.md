@@ -1,5 +1,11 @@
 # Training
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trishasalas/a11y-corpus/blob/main/train/colab.ipynb)
+
+`colab.ipynb` runs everything below on a Colab GPU and saves results to Google
+Drive (`MyDrive/a11y-corpus-runs/`). The toy model runs on any GPU; OLMo 1B needs
+an A100 or L4 runtime (about 22 GB or more).
+
 Trains models on the curated corpus. Reads `exports/corpus_plain.jsonl`
 (from `database/export.py`) and never changes it.
 
@@ -20,6 +26,7 @@ python3 train/olmo_cpt.py                                        # real run, nee
 | `loop.py` | shared loop: random blocks, AdamW, warmup + cosine, grad accumulation, full held-out eval; one JSON line per eval in `metrics.jsonl`. |
 | `toy.py` | a small GPT-NeoX (Pythia architecture) from scratch; saves a Hugging Face folder, `run.json`, `samples.txt`. |
 | `olmo_cpt.py` | continued pretraining of OLMo 1B (full fine-tune). Step 0 is the base model's held-out loss. |
+| `colab.ipynb` | the Colab notebook: clone, build the corpus, tokenize, train both models, plot, sample. |
 | `configs/` | `toy-smoke.json`, `toy.json`, `olmo1b.json`; override any key with `--set key=value`. |
 
 Tokenizer: Pythia's (GPT-NeoX-20B BPE), as the spec asks. OLMo 1B uses the same
