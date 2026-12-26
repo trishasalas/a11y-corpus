@@ -62,7 +62,7 @@ samples are specified separately (see Decisions).
   no table records them.
 - `reference/` (91 MB, committed) is an old partial snapshot of many W3C repos;
   `training/corpus.jsonl` is an uncurated 80M-char chunked scrape, over half
-  MDN. Both are superseded by this design but are **not** removed by it.
+  MDN. Both are superseded by this design and were removed on 2026-12-26.
 
 The spine schema and its modeling decisions (normativity is structural; version
 applicability is literal; situations ≠ technique groups) are retained unchanged.
@@ -339,5 +339,5 @@ exports/                (gitignored)
   PyYAML, `tokenizers` 0.x (GPT-NeoX-20B tokenizer file, no network), pytest.
 - `database/wcag.sqlite` becomes gitignored (expected tens of MB; fully
   reproducible from pinned SHAs).
-- `reference/` and `training/corpus.jsonl` are left untouched; their removal is
-  a separate decision.
+- `reference/`, `training/corpus.jsonl` and the old extractor in `scripts/` were
+  removed on 2026-12-26 (superseded; still in git history).
