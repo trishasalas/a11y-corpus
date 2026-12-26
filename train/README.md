@@ -28,8 +28,25 @@ python3 train/olmo_cpt.py --revision step20000-tokens83B         # start from an
 | `toy.py` | a small GPT-NeoX (Pythia architecture) from scratch; saves a Hugging Face folder, `run.json`, `samples.txt`. |
 | `olmo_cpt.py` | continued pretraining of OLMo 1B (full fine-tune). Step 0 is the base model's held-out loss. |
 | `CHECKPOINTS.md` | which early OLMo 1B checkpoints exist, when models learn grammar, and which to try. |
+| `prepare_mix.py` | one SC's export (`database/export.py --sc 1.1.1`) plus a share of TinyStories → `train/data/sc-<sc>-ts<mix>`; holds out a fixed share of each doc type and 100 stories, so loss on the SC and on plain English are scored separately. |
+| `probe.py` | minimal-pair probe: does the model give the right sentence a higher probability than a near-identical wrong one? Pairs in `probes/`. |
 | `colab.ipynb` | the Colab notebook: clone, build the corpus, tokenize, train both models, plot, sample. |
-| `configs/` | `toy-smoke.json`, `toy.json`, `olmo1b.json`; override any key with `--set key=value`. |
+| `configs/` | `toy-smoke.json`, `toy.json`, `toy-1.1.1.json`, `toy-1.1.1-ts70.json`, `olmo1b.json`; override any key with `--set key=value`. |
+
+## One success criterion: WCAG 1.1.1 plus TinyStories
+
+```
+python3 database/export.py --sc 1.1.1                                   # 56 docs, ~72k tokens
+python3 train/prepare_mix.py --tinystories TinyStories-valid.txt         # 15% TinyStories
+python3 train/prepare_mix.py --tinystories TinyStories-valid.txt --mix 0.7
+python3 train/toy.py --config train/configs/toy-1.1.1.json               # ~20 min on 4 CPU cores
+python3 train/toy.py --config train/configs/toy-1.1.1-ts70.json          # same steps, 70% stories
+python3 train/probe.py train/runs/toy-1.1.1 train/runs/toy-1.1.1-ts70
+```
+
+`TinyStories-valid.txt` is from the Hugging Face dataset `roneneldan/TinyStories`
+(19,447,282 bytes, SHA-256 `94e43181…8cb38b4`). `prepare_mix.py` records the
+hash it used in `meta.json`. Results: `RESULTS-1.1.1.md`.
 
 Tokenizer: Pythia's (GPT-NeoX-20B BPE), as the spec asks. OLMo 1B uses the same
 BPE plus three PII placeholder tokens, and ends documents with id 50279 instead
