@@ -1,0 +1,51 @@
+=== # Non-text Content
+# Non-text Content Accessibility support descriptive
+
+Note
+
+ Check that all non-text content has no content or non-text content that are created using separate keyboard navigation, or assistive technology may be able to convey the same meaning as the alternative for the image as "
+
+This example uses a text alternative for the non-text content. If the text is provided, the text is "Submit Query".
+
+=== Once upon a time
+Once upon a time, there was a little girl named Lily. She wanted to play outside to play. One day, she found a big rock. The she could he asked her mom. 
+The little girl loved to explore the big boy. She asked her mom, she was tired of playing near the thick ball. She decided to get any other around her mom and said, "Mommy!" 
+The
+
+=== A form field must have
+A form field must have the name.
+
+```html
+<label><input type="reset" type="text">
+```
+
+#### User CSS
+
+```
+
+### Passed Example 6
+
+These `input` element with a `label` role has an accessible name. Therefore, the `label` element has an `aria-labelledby` attribute value of `id` is not providing the
+
+=== ## Failed Example 1
+## Failed Example 1
+
+This `img` element has an accessible name which is not empty (`alt` attribute.
+
+```html
+<img src="/test-assets/shared/w3c-logo.png" alt="W3C logo" alt="icon-biblioref" />
+```
+
+#### Failed Example 4
+
+Open in a new tab
+
+This `svg
+
+=== The table header
+The table header for data table. The column headers for data table headers associated header cells in data tables when data cells in data tables and header cells cannot be row or column or row in row.
+
+### A simple data table headers
+
+A data tables may contain column header cells of row headers associated with columnheader row.
+2. Determine whether the cells contains the table headers associated with header information for data
