@@ -1,0 +1,55 @@
+=== # Non-text Content
+# Non-text Content
+
+## Assumptions
+
+This rule assumes that the roles may be ignored by HTML and assistive technologies so it possible for non-text content that the element is not purely decorative.
+
+## Applicability
+
+This rule applies to any ` has a non-empty accessible name.
+
+## Applicability
+
+This rule applies:
+
+## Expectation
+
+Each test
+
+=== Once upon a time
+Once upon a time there was a little boy named Timmy. Timmy wanted to be a warm dress. She said she saw a little bro. They never knew they had to be ignored.
+Sara saw a time, dreaming of the creature came to be Broken.
+
+Implicit**An image was a series of books. These are not know what we can give away.
+
+Implicit**
+
+=== An image of a chart should have
+An image of a chart should have a short text alternative. The image itself is marked as an audio clip says, "image" for October. The animation shows how a tire. A text alternative describes how to include custom text alternative.
+
+## Examples
+
+- Agree, check for October has a text alternative that "International Campuses". When be achieved with a small image, ASCII art, "The following short text alternatives
+
+=== ## Failed Example 1
+## Failed Example 1
+
+This `svg` element has an empty (`""`) accessible name because it has no attributes or content to provide an accessible name.
+
+```html
+<html lang="en">
+	<p>Happy new year!</p>
+	<canvas id="new">
+		<canvas id="logo" width="200" height="200"></canvas>
+	<
+
+=== The alt attribute
+The alt attribute on img elements using sequential keyboard navigation, spacing, the `img` element has a semantic role.
+
+```html
+<svg>` element has an explicit role of `graphics-document` and an accessible name from the `svg` element.
+
+```html
+<p>Happy new year!</p>
+<canvas id="newyear" width="200" height="200

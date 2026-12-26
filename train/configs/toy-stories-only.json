@@ -1,0 +1,34 @@
+{
+  "_comment": "Control for the 1.1.1 runs: same model and 716 steps, trained on ~250k TinyStories tokens and no accessibility text. Scored on the same 1.1.1 held-out docs, so it shows what the 1.1.1 text adds. keep_best is off: the 1.1.1 held-out loss it would select on is meaningless for a model that never sees accessibility text, so the final weights are kept.",
+  "data_dir": "train/data/sc-1.1.1-stories-only",
+  "out_dir": "train/runs/toy-stories-only",
+  "model": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": [
+    "heldout_tinystories"
+  ],
+  "keep_best": false,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+    "# Non-text Content",
+    "Once upon a time",
+    "An image of a chart should have",
+    "## Failed Example 1",
+    "The alt attribute"
+  ],
+  "max_steps": 716
+}
