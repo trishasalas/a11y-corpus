@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+On hold. The old MDN snapshot (training/corpus.jsonl and reference/mdn-content)
+was removed from the repo, so `mdn` stops with a message and `code` skips the MDN
+examples until both are pointed at a fresh mdn/content clone.
+
 Prepare the non-WCAG sides of a training mix as exports/sources/<name>.jsonl,
 one {"id","source","kind","text"} record per document.
 
@@ -102,6 +106,9 @@ def mdn(with_a11y=False):
     kinds = {"mdn", "mdn-html", "mdn-css"} | ({"mdn-accessibility"} if with_a11y else set())
     pages = {}
     src = os.path.join(ROOT, "training", "corpus.jsonl")
+    if not os.path.exists(src):
+        sys.exit("mdn: training/corpus.jsonl was removed from the repo; "
+                 "point this step at a fresh mdn/content clone first")
     for line in open(src, encoding="utf-8"):
         d = json.loads(line)
         if d.get("type") not in kinds:
@@ -123,6 +130,8 @@ FENCE = re.compile(r"```(html|css|js|javascript|svg)\s*\n(.*?)\n```", re.S | re.
 def code():
     recs = []
     # MDN fenced examples
+    if not os.path.isdir(os.path.join(ROOT, "reference", "mdn-content")):
+        print("code: reference/mdn-content was removed from the repo; skipping MDN examples")
     n = 0
     for p in glob.glob(os.path.join(ROOT, "reference", "mdn-content", "**", "*.md"), recursive=True):
         for lang, body in FENCE.findall(open(p, encoding="utf-8", errors="ignore").read()):

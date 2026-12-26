@@ -85,7 +85,8 @@ share an HTML element's name; report their surface matches separately.
 - Fence languages on technique examples without a W3C label are inferred by a
   heuristic (`render.guess_lang`).
 - `mix.py` and `prep_sources.py` (WikiText-2, MDN and code mixes) are on hold and
-  not part of v1.
+  not part of v1. The MDN parts need a fresh mdn/content clone: the old snapshot
+  they read was removed from the repo.
 
 `validation_report.md` is rewritten on every build and is the record of what a
 given build contains: document counts by ring/type/status, section kinds,
