@@ -1,0 +1,34 @@
+{
+  "_comment": "Step 1 of the decorative-image follow-up: toy-1.1.1-ts70.json with the Passed/Failed/Inapplicable Example headings deleted from the ACT rules in the train stream. All other ACT content kept; same stories and held-out docs; no new samples.",
+  "data_dir": "train/data/sc-1.1.1-ts70-nohead",
+  "out_dir": "train/runs/toy-1.1.1-ts70-nohead",
+  "model": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": [
+    "heldout_tinystories"
+  ],
+  "keep_best": true,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+    "# Non-text Content",
+    "Once upon a time",
+    "A decorative image with alt text",
+    "This `img` element",
+    "The alt attribute"
+  ],
+  "max_steps": 716
+}

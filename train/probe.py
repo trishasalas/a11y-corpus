@@ -61,6 +61,20 @@ def main(argv=None):
         print(f"{p['topic'][:34]:34} {('yes' if p.get('in_train') else 'no'):8} " + " ".join(cells))
     print(f"{'score':43} " + " ".join(f"{sum(q['correct'] for q in results[r]):>9}/{len(pairs):<8}" for r in a.runs))
     print("(number = log-prob of the right sentence minus the wrong one; above 0 means the model prefers the right one)")
+    if any(p.get("right_says") in ("passes", "fails") for p in pairs):
+        # Pairs that differ only in pass/fail wording: split the score by which verdict is right, and
+        # measure the lean: average log-prob of the "pass" version minus the "fail" version.
+        print()
+        for say in ("passes", "fails"):
+            print(f"{'right answer is ' + say:43} " + " ".join(
+                f"{sum(q['correct'] for q in results[r] if q.get('right_says') == say):>9}/"
+                f"{sum(1 for q in pairs if q.get('right_says') == say):<8}" for r in a.runs))
+        lean = []
+        for r in a.runs:
+            v = [(q["lp_right"] - q["lp_wrong"]) * (1 if q["right_says"] == "passes" else -1)
+                 for q in results[r] if q.get("right_says") in ("passes", "fails")]
+            lean.append(sum(v) / len(v))
+        print(f"{'lean (+ toward pass, - toward fail)':43} " + " ".join(f"{x:>+18.2f}" for x in lean))
 
 
 if __name__ == "__main__":

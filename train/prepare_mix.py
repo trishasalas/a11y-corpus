@@ -21,7 +21,7 @@ whether the model learned English as well as 1.1.1.
 Writes <out>/train.bin, heldout.bin (1.1.1 only), heldout_tinystories.bin and
 meta.json. Token files are uint16 ids with end-of-text after every document.
 """
-import argparse, hashlib, json, os, random, sys
+import argparse, hashlib, json, os, random, re, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +32,8 @@ from prepare import load_tokenizer, merge_chunks  # noqa: E402
 TOKENIZER = os.path.join(ROOT, "database", "tokenizer", "gpt-neox-20b-olmo.json")
 # Single documents that define the SC are always trained on, never held out.
 ALWAYS_TRAIN = {"spec-sc", "understanding"}
+# ACT test-case headings: "### Passed Example 3", "#### Failed Example 1", "### Inapplicable".
+OUTCOME_HEADING = re.compile(r"^#+ *(?:Passed|Failed|Inapplicable)(?: Example \d+)? *\n(?:\n)?", re.M)
 
 
 def h(s):
@@ -67,6 +69,12 @@ def main(argv=None):
     ap.add_argument("--stories-only", type=int, metavar="TOKENS",
                     help="control run: train on this many TinyStories tokens and no accessibility text "
                          "(held-out files stay the same, so its scores line up with the mixed runs)")
+    ap.add_argument("--extra", nargs="+", default=[], metavar="JSONL",
+                    help="authored samples (records with doc_id and text) added to train only, never held out. "
+                         "They don't count toward --mix, so the same stories are picked with or without them.")
+    ap.add_argument("--strip-outcome-headings", action="store_true",
+                    help="experiment: delete the Passed/Failed/Inapplicable Example headings from ACT rules in the "
+                         "train stream (everything else in the rules is kept; held-out docs stay unchanged)")
     ap.add_argument("--tokenizer", default=TOKENIZER)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", help="default train/data/sc-<sc>-ts<mix%>")
@@ -94,9 +102,21 @@ def main(argv=None):
             for r, t in zip(rows, ids)]
     held = pick_heldout(docs, a.heldout_frac)
 
+    stripped = 0
+    # Stories are sized from the unmodified accessibility text, so a variant run gets the same stories.
+    base_a11y_tokens = 0 if a.stories_only else sum(d["n"] + 1 for d in docs if d["doc_id"] not in held)
+    if a.strip_outcome_headings:
+        texts = {r["doc_id"]: r["text"] for r in rows}
+        targets = [d for d in docs if d["doc_type"] == "act-rule" and d["doc_id"] not in held]
+        new_texts = []
+        for d in targets:
+            t, k = OUTCOME_HEADING.subn("", texts[d["doc_id"]])
+            new_texts.append(t); stripped += k
+        for d, ids_ in zip(targets, encode_batch(new_texts)):
+            d["ids"], d["n"] = ids_, len(ids_)
     train_a11y = [] if a.stories_only else [d for d in docs if d["doc_id"] not in held]
     a11y_train_tokens = sum(d["n"] + 1 for d in train_a11y)
-    want = a.stories_only or a11y_train_tokens * a.mix / (1 - a.mix)  # stories / (a11y + stories) == mix
+    want = a.stories_only or base_a11y_tokens * a.mix / (1 - a.mix)  # stories / (a11y + stories) == mix
 
     ts_raw = open(a.tinystories, "rb").read()
     stories = [s.strip() for s in ts_raw.decode("utf-8").split("<|endoftext|>") if s.strip()]
@@ -111,8 +131,15 @@ def main(argv=None):
             if got < want:
                 ts_train.append(t); got += len(t) + 1
 
+    extra_docs = []
+    for path in a.extra:
+        recs = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+        for r, t in zip(recs, encode_batch([r["text"] for r in recs])):
+            extra_docs.append({"doc_id": r["doc_id"], "doc_type": r.get("doc_type", "authored-sample"), "n": len(t), "ids": t})
+
     # Interleave the stories among the a11y docs (seeded), so the train stream has no long story-only stretch.
-    train_docs = [("a11y", d["ids"]) for d in train_a11y] + [("ts", t) for t in ts_train]
+    train_docs = ([("a11y", d["ids"]) for d in train_a11y] + [("ts", t) for t in ts_train]
+                  + [("extra", d["ids"]) for d in extra_docs])
     random.Random(a.seed + 1).shuffle(train_docs)
 
     def flat(seqs):
@@ -138,14 +165,17 @@ def main(argv=None):
             "mix_requested": 1.0 if a.stories_only else a.mix, "mix_actual": round(ts_tokens / len(streams["train"]), 4),
             "tokens_with_eos": {k: int(len(v)) for k, v in streams.items()},
             "train_tokens_a11y": a11y_train_tokens, "train_tokens_tinystories": ts_tokens,
-            "train_stories": len(ts_train), "heldout_stories": len(ts_held),
+            "train_stories": len(ts_train), "outcome_headings_stripped": stripped,
+            "extra": [os.path.relpath(p, ROOT) for p in a.extra], "extra_docs": len(extra_docs),
+            "train_tokens_extra": sum(d["n"] + 1 for d in extra_docs), "heldout_stories": len(ts_held),
             "train_tokens_by_doc_type": by_type,
             "heldout_docs": sorted(held),
             "docs": [{k: d[k] for k in ("doc_id", "doc_type", "status", "n")} | {"split": "heldout" if d["doc_id"] in held else "train"}
                      for d in docs]}
     json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=1)
     print(f"{len(docs)} {a.sc} documents ({len(held)} held out) + {len(ts_train)} TinyStories "
-          f"({meta['mix_actual']:.1%} of train)")
+          f"({meta['mix_actual']:.1%} of train)" + (f" + {len(extra_docs)} authored samples "
+          f"({meta['train_tokens_extra']:,} tokens)" if extra_docs else ""))
     print("  " + ", ".join(f"{k} {v:,} tokens" for k, v in meta["tokens_with_eos"].items()) + f"  ->  {out}")
 
 

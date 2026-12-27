@@ -112,8 +112,11 @@ right with no accessibility text at all.
   prefer "a long alt").
 - **Made wrong by the data:** "this image has an alt, so it *passes*". The
   control gets this right, but every model trained on accessibility text
-  prefers "fails". The ACT test cases repeat "Failed Example" so often that
-  "fails" became the expected word.
+  prefers "fails". It is not because of the "Failed Example" headings: the
+  1.1.1 ACT rules have 33 passed and 31 failed examples. The reason is that the
+  verb "passes" never appears in the 1.1.1 text, while "fails" appears 19 times
+  and "failure" 63 times (the F techniques are titled "Failure of Success
+  Criterion…"). `RESULTS-decorative-alt.md` shows that removing the headings changes nothing.
 - **Unreliable:** 4.1.2 `role="button"` versus `role="img"`, `label for` versus
   `label style`, image buttons and `aria-expanded`. Results flip between runs.
 
@@ -131,8 +134,8 @@ noise. The gap to the control (7 of 15) is not.
   meaning. The three-SC slice gave the model more room before it started
   memorizing.
 - **What the data teaches:** the model learns what is frequent. About half of
-  1.1.1's tokens are ACT test cases, so it is fluent in test-case layout and
-  biased toward "fails". The rule text people would want it to know
+  1.1.1's tokens are ACT test cases, so it is fluent in test-case layout. The
+  word "fails" is common and "passes" is absent, so it is biased toward "fails". The rule text people would want it to know
   (decorative images get an empty `alt`) appears too rarely to win.
 
 ## Reproduce
