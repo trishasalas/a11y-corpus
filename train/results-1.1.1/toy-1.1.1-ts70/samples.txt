@@ -1,0 +1,49 @@
+=== # Non-text Content
+# Non-text Content
+
+## Description
+
+The objective of this technique is to provide an image in user agents that provide text alternative for links to the success criterion. The purpose of the link, text can be used to provide a link to the non-text content.
+
+### Expected Results
+
+- #1 is true.
+
+## Related Techniques
+
+- G94
+- G92
+
+=== Once upon a time
+Once upon a time, there was a little mouse named Tim. Timmy loved to play with his toys and play outside in the park. One day, Tim's mommy said that they had to play outside. One day, Timmy's mommy gave him to the park. As he wanted to catch it and said, "Don't worry, Tim. Let's try to try and play with it." Tim
+
+=== An image of a chart should have
+An image of a chart should have a text alternative for non-text content.
+
+## Examples
+
+- H37
+- H24
+- G94
+- H2
+- Hummy live audio file. The 1.2- H24a href="20.2  - Learn more about technique, part of WAI-ARIA specifications {#programmatically-hidden}
+
+An HTML element is *sem
+
+=== ## Failed Example 1
+## Failed Example 1
+
+This `svg` element has an empty (`""`) accessible name."
+
+```html
+<object id="logo" data="/test-assets/moon-audio/moon-audio/moon-audio/moon-audio/moon-speech.mp3"></object>
+```
+
+### Failed Example 3
+
+This `object` element which embed
+
+=== The alt attribute
+The alt attribute, then a bad boy named Timmy. Timmy loved to play with his toys in the park.
+Timmy was so excited to go to the park with his mommy. Timmy's mommy tried very hot chocolate but he didn't have to go on the car. He listened and told him to bed and he was inside. 
+Timmy was scared of the ball and his

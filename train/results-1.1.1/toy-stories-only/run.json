@@ -1,0 +1,61 @@
+{
+ "config": {
+  "_comment": "Control for the 1.1.1 runs: same model and 716 steps, trained on ~250k TinyStories tokens and no accessibility text. Scored on the same 1.1.1 held-out docs, so it shows what the 1.1.1 text adds. keep_best is off: the 1.1.1 held-out loss it would select on is meaningless for a model that never sees accessibility text, so the final weights are kept.",
+  "data_dir": "train/data/sc-1.1.1-stories-only",
+  "out_dir": "train/runs/toy-stories-only",
+  "model": {
+   "d_model": 256,
+   "n_layers": 4,
+   "n_heads": 4,
+   "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": [
+   "heldout_tinystories"
+  ],
+  "keep_best": false,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+   "# Non-text Content",
+   "Once upon a time",
+   "An image of a chart should have",
+   "## Failed Example 1",
+   "The alt attribute"
+  ],
+  "max_steps": 716,
+  "warmup_steps": 36
+ },
+ "params": 28915200,
+ "device": "cpu",
+ "data": {
+  "export": "exports/corpus_1.1.1.jsonl",
+  "export_sha256": "cf4ebeec8be7b945a20564ae70ac2f0b3599158dd172af4898f66ac4325763be",
+  "tokenizer": "database/tokenizer/gpt-neox-20b-olmo.json",
+  "eos_id": 50279,
+  "tokens_with_eos": {
+   "train": 250040,
+   "heldout": 10290,
+   "heldout_tinystories": 20326
+  }
+ },
+ "final": {
+  "step": 716,
+  "tokens_seen": 2932736,
+  "train_loss": 2.679713598110144,
+  "heldout_loss": 11.714701271057129,
+  "heldout_ppl": 122357.36595921633,
+  "heldout_tinystories_loss": 3.3504136332982704,
+  "elapsed_s": 1546.4
+ },
+ "wall_s": 1547.9,
+ "torch": "2.16.0+cu132"
+}

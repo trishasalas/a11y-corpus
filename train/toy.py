@@ -52,6 +52,7 @@ def main(argv=None):
                          num_attention_heads=m["n_heads"], intermediate_size=4 * m["d_model"],
                          max_position_embeddings=cfg["block_size"], rotary_pct=0.25, use_parallel_residual=True,
                          tie_word_embeddings=m.get("tie_embeddings", False),
+                         hidden_dropout=m.get("dropout", 0.0), attention_dropout=m.get("dropout", 0.0),
                          bos_token_id=meta["eos_id"], eos_token_id=meta["eos_id"])
     model = GPTNeoXForCausalLM(mcfg)
     device = pick_device(a.device); model.to(device)
@@ -70,9 +71,9 @@ def main(argv=None):
         tk = meta["tokenizer"]
         tok = Tokenizer.from_file(tk) if os.path.isfile(tk) else Tokenizer.from_pretrained(tk)
         model.eval()
-        for p in PROMPTS:
+        for p in cfg.get("prompts", PROMPTS):
             ids = torch.tensor([tok.encode(p).ids], device=device)
-            out = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=60, do_sample=True, top_k=40, temperature=0.8,
+            out = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=cfg.get("sample_tokens", 60), do_sample=True, top_k=40, temperature=0.8,
                                  pad_token_id=meta["eos_id"])
             samples.append(f"=== {p}\n{tok.decode(out[0].tolist())}\n")
     except Exception as e:  # sampling is a convenience, never fail the run on it

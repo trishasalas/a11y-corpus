@@ -1,0 +1,45 @@
+=== # Non-text Content
+# Non-text Content
+
+## Accessible Name (Level A)
+
+- Learn more about all expectations
+
+### Inapplicable
+
+- **Inapplicable:** No part of the specifications {#programmatically-hidden}
+
+An element is *visible* of the following conditions is true:
+
+- has a computed CSS property `display` property.
+- has an `aria-hidden` attribute set
+
+=== Once upon a time
+Once upon a time, there lived a little girl named Lily. She loved to play outside in the sunshine and play. One day, her mommy took a pretty red dress and asked her mommy if she could go for a trip to the store to make her feel better.
+Lily wanted to play with her toys, but her mommy said, "Lily, sweetie, we'll help you do
+
+=== A form field must have
+A form field must have and use of the page.
+
+### Procedure
+
+1. Check that the `label` property is not a name from the element.
+2. Check if the `aria-labelledby` attribute has the value that is contained in or within the same `id` element.
+2. Check that the `aria-labelledby` attribute has the `id` attribute, and the
+
+=== ## Failed Example 1
+## Failed Example 1
+
+Each of the `th` element has an `<th` element because this is not its `th` attribute on the `th` element with the `cell` role, the `headers` attribute specified for `rowheader`.
+
+```html
+<table>
+	<tr>
+		<td>Item 2</td>
+		<td>Item 1</
+
+=== The table header
+The table header cells in header cells in data cells. The table headers are data cells in the data cells in the rowheader row and header cells in the rowheader row refers to a cell in a columnheader cell in a row headers.
+  - row header cell contains table header for headers.
+  - If the cell contains column header cells in the row or cell in the row.
+  - cell

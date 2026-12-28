@@ -1,0 +1,21 @@
+{
+  "_comment": "WCAG 1.1.1 only plus 15% TinyStories (train/prepare_mix.py), ~73k train tokens. Small model, dropout and keep_best because it overfits within a few epochs: the saved weights are from the eval with the lowest 1.1.1 held-out loss.",
+  "data_dir": "train/data/sc-1.1.1-ts15",
+  "out_dir": "train/runs/toy-1.1.1",
+  "model": {"d_model": 256, "n_layers": 4, "n_heads": 4, "dropout": 0.1},
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "epochs": 40,
+  "warmup_ratio": 0.05,
+  "lr": 1e-3,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": ["heldout_tinystories"],
+  "keep_best": true,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": ["# Non-text Content", "Once upon a time", "An image of a chart should have", "## Failed Example 1", "The alt attribute"]
+}

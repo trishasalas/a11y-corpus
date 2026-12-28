@@ -1,0 +1,45 @@
+=== # Non-text Content
+# Non-text Content
+
+## Description
+
+The objective of this technique is to describe the user interface element that is presented in the same purpose to the technique.
+
+## Examples
+
+- The presence of a way that is clear to the file that is not used to enter the same information. For text alternatives that does not mislead anyone. A text alternative for the text alternative for non-text content that
+
+=== Once upon a time
+Once upon a time, there was a little mouse named Timmy. "Mysterious. The boy loved to wear all the birds scared."
+Mum and said, "What are you doing something?"
+One day, Benny's mommy asked. "Can you try a great job, Spot. I can help you do. I'm not so nice! I'll help you?"
+C logo).
+
+=== A decorative image with alt text
+A decorative image with alt text and the image fails.
+1.1.1 Non-text Content (1 (e.2.1 due to WCAG 2.png) no- A34.7 (Level A)
+  - An `failed` outcome: success criterion needs further testing
+  - An `inapplicable` outcome: success criterion needs further testing
+-
+
+G Accessibility Support
+
+
+
+=== ## Passed Example
+## Passed Example 2
+
+This `img` element has an empty (`""`) accessible name because the accessible name is equivalent to the filename or content to provide an empty (`""`) accessible name.
+
+```html
+<p>Happy new year!</p>
+<p>Happy new year!</p>
+<div
+	<svg xmlns="http://www.w3.org
+
+=== The alt attribute
+The alt attribute, and the `alt` was so assistive technologies ignore it. It passes Success Criterion 1.1.1.
+
+```html
+<img src="/images/floorplan.png" alt="Nyhavn" />
+```|||IP_ADDRESS|||

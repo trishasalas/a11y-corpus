@@ -1,0 +1,63 @@
+{
+ "config": {
+  "_comment": "WCAG 1.1.1 + 1.3.1 + 4.1.2 (176 docs, ~219k train tokens) with 70% TinyStories. Same model as toy-1.1.1.json; 1260 steps (~5.2M tokens seen) for both mixes, so the two differ only in what they read.",
+  "data_dir": "train/data/sc-1.1.1+1.3.1+4.1.2-ts70",
+  "out_dir": "train/runs/toy-3sc-ts70",
+  "model": {
+   "d_model": 256,
+   "n_layers": 4,
+   "n_heads": 4,
+   "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 30,
+  "log_every": 15,
+  "extra_eval": [
+   "heldout_tinystories"
+  ],
+  "keep_best": true,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+   "# Non-text Content",
+   "Once upon a time",
+   "A form field must have",
+   "## Failed Example 1",
+   "The table header"
+  ],
+  "max_steps": 1260,
+  "warmup_steps": 63
+ },
+ "params": 28915200,
+ "device": "cpu",
+ "data": {
+  "export": "exports/corpus_1.1.1.jsonl, exports/corpus_1.3.1.jsonl, exports/corpus_4.1.2.jsonl",
+  "export_sha256": "cf4ebeec8be7b945a20564ae70ac2f0b3599158dd172af4898f66ac4325763be, 51215ccc3c6fc4501b7602518c7546820df48d5c28186b18bc56de36c780cb91, 3a49b92cc7272ad0995faf770e1db0f8dd361a0b3b22b7e65309aff790f536fa",
+  "tokenizer": "database/tokenizer/gpt-neox-20b-olmo.json",
+  "eos_id": 50279,
+  "tokens_with_eos": {
+   "train": 730365,
+   "heldout": 35317,
+   "heldout_tinystories": 20326
+  }
+ },
+ "final": {
+  "step": 1260,
+  "tokens_seen": 5160960,
+  "train_loss": 2.4398936220977565,
+  "heldout_loss": 2.9155440565443387,
+  "heldout_ppl": 18.458852330766536,
+  "heldout_tinystories_loss": 3.0681336771083783,
+  "elapsed_s": 2710.2,
+  "best_step": 1230,
+  "best_heldout_loss": 2.9031095200211463
+ },
+ "wall_s": 2712.5,
+ "torch": "2.16.0+cu132"
+}

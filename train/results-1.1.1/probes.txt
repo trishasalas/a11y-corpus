@@ -1,0 +1,47 @@
+## probes/1.1.1.json
+topic                              in train          toy-1.1.1     toy-1.1.1-ts70   toy-stories-only
+SC text: equivalent purpose        yes         right   +14.87     right    +7.81     WRONG    -4.92 
+SC text: decoration ignored        yes         right    +9.26     right    +7.72     WRONG    -1.90 
+SC text: controls named            yes         right   +20.43     right   +20.96     WRONG    -5.15 
+level of 1.1.1                     no          right   +25.20     right   +28.37     right    +5.71 
+missing alt is a failure           no          right   +20.07     right   +17.50     WRONG    -5.75 
+empty alt for decoration           no          WRONG    -5.04     WRONG    -4.33     WRONG    -2.48 
+image button name                  no          right    +0.94     WRONG    -1.15     WRONG   -29.86 
+spacer alt failure                 no          right    +9.67     right    +6.70     WRONG    -6.71 
+who benefits                       no          right    +9.97     right   +14.70     WRONG    -1.29 
+CAPTCHA modes                      no          right   +17.73     right    +1.52     right   +24.84 
+ACT outcome words                  no          WRONG   -17.21     WRONG   -11.69     right    +6.69 
+grammar: subject-verb              yes         right    +6.67     right    +5.71     right    +6.64 
+grammar: pronoun                   no          right   +13.33     right   +18.98     right   +17.95 
+grammar: word order                no          right   +57.92     right   +55.66     right   +65.44 
+grammar: tense                     no          right   +25.60     right    +8.55     right    +7.12 
+score                                              13/15              12/15               7/15      
+(number = log-prob of the right sentence minus the wrong one; above 0 means the model prefers the right one)
+
+## probes/three-sc.json
+topic                              in train       toy-3sc-ts15       toy-3sc-ts70   toy-stories-only
+SC text: equivalent purpose        yes         right    +6.63     right    +8.44     WRONG    -4.92 
+SC text: decoration ignored        yes         right    +7.74     right    +7.00     WRONG    -1.90 
+SC text: controls named            yes         right    +7.28     right   +13.81     WRONG    -5.15 
+level of 1.1.1                     no          right    +9.41     right   +13.58     right    +5.71 
+missing alt is a failure           no          right    +8.90     right   +10.32     WRONG    -5.75 
+empty alt for decoration           no          WRONG    -0.70     WRONG    -0.65     WRONG    -2.48 
+image button name                  no          right    +2.81     WRONG    -3.03     WRONG   -29.86 
+spacer alt failure                 no          right   +10.47     right    +5.86     WRONG    -6.71 
+who benefits                       no          right   +18.95     right   +23.39     WRONG    -1.29 
+CAPTCHA modes                      no          right   +11.25     right    +8.27     right   +24.84 
+ACT outcome words                  no          WRONG    -6.62     WRONG    -7.86     right    +6.69 
+1.3.1 SC text                      yes         right   +16.30     right   +12.67     WRONG   -13.91 
+1.3.1 table headers                no          right   +24.76     right   +20.32     right    +9.85 
+1.3.1 headings                     no          right   +31.58     right   +31.69     right   +39.78 
+1.3.1 label for                    no          WRONG    -9.53     WRONG    -4.52     right    +0.17 
+4.1.2 SC text                      yes         right   +10.17     right    +7.92     WRONG   -16.26 
+4.1.2 custom button role           no          WRONG    -1.65     WRONG    -4.51     right    +2.73 
+4.1.2 aria-expanded                no          right    +7.38     WRONG    -3.94     WRONG    -7.98 
+4.1.2 iframe title                 no          right    +3.79     WRONG    -1.54     WRONG   -27.87 
+grammar: subject-verb              yes         right    +5.18     right    +6.03     right    +6.64 
+grammar: pronoun                   no          right   +15.76     right   +18.70     right   +17.95 
+grammar: word order                no          right   +61.15     right   +61.60     right   +65.44 
+grammar: tense                     no          right   +12.31     right    +6.82     right    +7.12 
+score                                              19/23              16/23              11/23      
+(number = log-prob of the right sentence minus the wrong one; above 0 means the model prefers the right one)

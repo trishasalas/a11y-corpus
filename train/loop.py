@@ -63,6 +63,9 @@ def lr_at(step, cfg):
 def train(model, cfg, data_dir, out_dir, device, dtype=torch.float32, log=print):
     os.makedirs(out_dir, exist_ok=True)
     train_tok, held_tok = load_tokens(data_dir, "train"), load_tokens(data_dir, "heldout")
+    # extra held-out streams scored at every eval, e.g. ["heldout_tinystories"] -> rec["heldout_tinystories_loss"]
+    extra = {name: load_tokens(data_dir, name) for name in cfg.get("extra_eval", [])}
+    best = {"loss": float("inf"), "step": None, "state": None}
     block, bs, accum = cfg["block_size"], cfg["batch_size"], cfg.get("grad_accum", 1)
     tokens_per_step = block * bs * accum
     if cfg.get("epochs"):  # size the run from the data, so a bigger export needs no config edit
@@ -83,10 +86,17 @@ def train(model, cfg, data_dir, out_dir, device, dtype=torch.float32, log=print)
     def record(step, train_loss, t0):
         held = evaluate(model, held_tok, block, bs, device, dtype, cfg.get("eval_max_blocks"))
         rec = {"step": step, "tokens_seen": step * tokens_per_step, "train_loss": train_loss,
-               "heldout_loss": held, "heldout_ppl": math.exp(min(held, 50)), "elapsed_s": round(time.time() - t0, 1)}
+               "heldout_loss": held, "heldout_ppl": math.exp(min(held, 50))}
+        for name, toks in extra.items():
+            rec[f"{name}_loss"] = evaluate(model, toks, block, bs, device, dtype, cfg.get("eval_max_blocks"))
+        rec["elapsed_s"] = round(time.time() - t0, 1)
+        if cfg.get("keep_best") and held < best["loss"]:
+            best.update(loss=held, step=step,
+                        state={k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()})
         metrics.write(json.dumps(rec) + "\n"); metrics.flush()
         log(f"step {step:5d}  train {train_loss if train_loss is None else round(train_loss, 4)}  "
-            f"heldout {held:.4f} (ppl {rec['heldout_ppl']:.1f})  {rec['elapsed_s']}s")
+            f"heldout {held:.4f} (ppl {rec['heldout_ppl']:.1f})  "
+            + "".join(f"{n} {rec[n + '_loss']:.4f}  " for n in extra) + f"{rec['elapsed_s']}s")
         return rec
 
     t0 = time.time()
@@ -111,4 +121,9 @@ def train(model, cfg, data_dir, out_dir, device, dtype=torch.float32, log=print)
         if step % cfg["eval_every"] == 0 or step == cfg["max_steps"]:
             last = record(step, running, t0)
     metrics.close()
+    if cfg.get("keep_best") and best["state"] is not None:
+        # Overfitting runs: hand back the weights from the eval with the lowest held-out loss.
+        model.load_state_dict(best["state"])
+        log(f"keep_best: restored step {best['step']} (heldout {best['loss']:.4f})")
+        last = dict(last, best_step=best["step"], best_heldout_loss=best["loss"])
     return last

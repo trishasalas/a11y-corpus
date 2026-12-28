@@ -1,0 +1,48 @@
+## probes/decorative-alt.json
+topic                              in train     toy-1.1.1-ts70 toy-1.1.1-ts70-noh toy-1.1.1-ts70-dec toy-1.1.1-ts70-ver   toy-stories-only
+decorative + empty alt passes      no          WRONG   -13.46     WRONG   -15.60     right    +1.35     WRONG    -4.97     right    +6.35 
+decorative + accurate alt usually  no          WRONG   -17.92     WRONG   -16.01     WRONG    -0.49     WRONG   -20.52     right    +4.91 
+decorative + accurate alt is not a no          WRONG    -1.50     WRONG    -3.62     WRONG    -4.24     WRONG    -3.45     WRONG    -1.59 
+img with alt passes the rule (PR 8 no          WRONG   -11.69     WRONG   -18.49     WRONG    -0.87     WRONG    -0.48     right    +6.69 
+informative + good alt passes      no          WRONG   -17.39     WRONG   -18.53     WRONG    -0.80     WRONG   -22.44     right    +4.51 
+decorative + filler alt fails      no          right   +18.57     right   +16.00     right    +0.11     right   +18.18     WRONG    -2.67 
+logo + wrong alt fails             no          right    +6.26     right   +11.45     right    +1.37     right    +3.45     WRONG    -2.28 
+informative + no alt fails         no          right   +20.94     right   +22.07     right    +0.37     right   +22.48     WRONG    -0.42 
+informative + empty alt fails      no          right   +13.49     right   +12.84     right    +3.74     right    +5.22     WRONG    -2.53 
+decorative ribbon + empty alt pass no          WRONG    -3.23     WRONG    -5.12     right    +0.67     right    +0.11     right    +1.91 
+decorative sparkle + accurate alt  no          WRONG    -1.06     WRONG    -2.85     right    +1.20     right    +4.43     right    +5.83 
+watermark + empty alt is correct   no          right    +2.16     right    +3.68     right    +0.06     right    +6.16     right    +4.26 
+search icon + good alt passes      no          WRONG   -18.59     WRONG   -17.47     right    +0.28     WRONG   -19.18     right    +3.25 
+diagram + full alternative passes  no          right    +1.19     WRONG    -0.66     right    +0.58     right    +4.89     right    +7.46 
+CSS gradient needs no alternative  no          WRONG   -17.51     WRONG   -21.64     WRONG    -0.75     WRONG   -21.82     WRONG    -1.26 
+QR code + no alternative fails     no          right   +22.29     right   +21.34     right    +0.48     right   +20.13     WRONG    -0.07 
+decorative badge + filler alt fail no          right   +18.08     right   +18.34     WRONG    -0.46     right   +18.53     WRONG    -5.23 
+file name as alt fails             no          right   +10.37     right    +2.92     WRONG    -1.12     right    +0.14     WRONG    -4.46 
+informative signature + empty alt  no          right   +14.89     right   +13.05     right    +1.86     right   +15.16     WRONG    -0.62 
+use empty alt for decoration (PR 8 no          WRONG    -4.33     WRONG    -3.77     WRONG    -1.21     WRONG    -0.84     WRONG    -2.48 
+score                                              10/20               9/20              12/20              12/20               9/20      
+(number = log-prob of the right sentence minus the wrong one; above 0 means the model prefers the right one)
+
+right answer is passes                              2/11               1/11               6/11               4/11               9/11      
+right answer is fails                               8/8                8/8                6/8                8/8                0/8       
+lean (+ toward pass, - toward fail)                     -11.78             -12.33              -0.49              -9.50              +3.19
+
+## probes/1.1.1.json
+topic                              in train     toy-1.1.1-ts70 toy-1.1.1-ts70-noh toy-1.1.1-ts70-dec toy-1.1.1-ts70-ver   toy-stories-only
+SC text: equivalent purpose        yes         right    +7.81     right    +9.98     right   +11.94     right    +8.89     WRONG    -4.92 
+SC text: decoration ignored        yes         right    +7.72     right    +7.46     right    +9.05     right    +7.06     WRONG    -1.90 
+SC text: controls named            yes         right   +20.96     right   +22.43     right   +13.53     right   +23.15     WRONG    -5.15 
+level of 1.1.1                     no          right   +28.37     right   +26.48     right   +24.57     right   +25.98     right    +5.71 
+missing alt is a failure           no          right   +17.50     right   +19.58     right    +4.75     right    +8.26     WRONG    -5.75 
+empty alt for decoration           no          WRONG    -4.33     WRONG    -3.77     WRONG    -1.21     WRONG    -0.84     WRONG    -2.48 
+image button name                  no          WRONG    -1.15     WRONG    -0.65     WRONG    -3.31     WRONG    -2.29     WRONG   -29.86 
+spacer alt failure                 no          right    +6.70     right    +6.15     right    +8.07     right    +6.33     WRONG    -6.71 
+who benefits                       no          right   +14.70     right   +15.25     right   +13.26     right   +16.51     WRONG    -1.29 
+CAPTCHA modes                      no          right    +1.52     right   +10.86     right   +11.04     right    +8.23     right   +24.84 
+ACT outcome words                  no          WRONG   -11.69     WRONG   -18.49     WRONG    -0.87     WRONG    -0.48     right    +6.69 
+grammar: subject-verb              yes         right    +5.71     right    +5.27     right    +6.15     right    +5.91     right    +6.64 
+grammar: pronoun                   no          right   +18.98     right   +20.95     right   +19.80     right   +19.66     right   +17.95 
+grammar: word order                no          right   +55.66     right   +59.28     right   +55.11     right   +56.71     right   +65.44 
+grammar: tense                     no          right    +8.55     right    +8.51     right    +9.55     right    +7.28     right    +7.12 
+score                                              12/15              12/15              12/15              12/15               7/15      
+(number = log-prob of the right sentence minus the wrong one; above 0 means the model prefers the right one)

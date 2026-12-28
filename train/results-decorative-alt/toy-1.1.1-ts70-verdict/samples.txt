@@ -1,0 +1,58 @@
+=== # Non-text Content
+# Non-text Content
+
+## Accessibility API Mappings 1.
+
+**Note**: An element has non-text content that is intended to be ignored by assistive technologies
+
+**Note:** As per the accessible name and description computation, accessible name are included in the accessibility tree.
+
+The accessible name is equivalent to the accessible name that is empty.
+
+```html
+<p>Happy new
+
+=== Once upon a time
+Once upon a time, there was a little mouse named Tim. Timmy loved to play with his mommy, but they were all very happy. One day, Timmy said, "I'm something special for you. I can help you?" Timmy asked him, "Tim, you can go to the toy." Timmy asked.
+"I'm sorry, Max. I'm sorry, Max. It
+
+=== A decorative image with alt text
+A decorative image with alt text alternative
+
+-
+- ARIA: Using the purpose of that is "1:
+- WAI-ARIA Graphics Module 1.0
+-ARIA specifications might be ignored by assistive technologies.3.1.3f6/nyhavn.png" />
+  -speech.8" alt="3"></object>
+```
+
+### Failed Example 5
+
+
+=== ## Passed Example
+## Passed Example 2
+
+This `name` element has an explicit role of `img`, accessible name through `title` attribute.
+
+# Image image button has an accessible name is equivalent to the filename.
+
+### Passed Example 3
+
+This `img` element has an accessible name equivalent to the accessible name from the image sources and accurately describes the image.
+
+```html
+<html
+
+=== The alt attribute
+The alt attribute must be reported as the as the `display` of `hidden` attribute.
+
+```html
+<p>Happy new year!</p>
+<source media="img src="/test-assets/shared/w3c-logo.png" alt="W3C logo"></canvas>
+```
+
+#### Passed Example 7
+
+Open in a new tab
+
+

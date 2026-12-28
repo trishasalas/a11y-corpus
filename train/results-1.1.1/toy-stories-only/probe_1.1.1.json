@@ -1,0 +1,137 @@
+[
+ {
+  "topic": "SC text: equivalent purpose",
+  "right": "All non-text content that is presented to the user has a text alternative that serves the equivalent purpose, except for the situations listed below.",
+  "wrong": "All non-text content that is presented to the user has a text alternative that serves a different purpose, except for the situations listed below.",
+  "in_train": true,
+  "lp_right": -305.8,
+  "lp_wrong": -300.88,
+  "correct": false
+ },
+ {
+  "topic": "SC text: decoration ignored",
+  "right": "If non-text content is pure decoration, is used only for visual formatting, or is not presented to users, then it is implemented in a way that it can be ignored by assistive technology.",
+  "wrong": "If non-text content is pure decoration, is used only for visual formatting, or is not presented to users, then it is implemented in a way that it can be announced by assistive technology.",
+  "in_train": true,
+  "lp_right": -364.75,
+  "lp_wrong": -362.85,
+  "correct": false
+ },
+ {
+  "topic": "SC text: controls named",
+  "right": "If non-text content is a control or accepts user input, then it has a name that describes its purpose.",
+  "wrong": "If non-text content is a control or accepts user input, then it has a name that hides its purpose.",
+  "in_train": true,
+  "lp_right": -211.69,
+  "lp_wrong": -206.54,
+  "correct": false
+ },
+ {
+  "topic": "level of 1.1.1",
+  "right": "Success Criterion 1.1.1 Non-text Content (Level A)",
+  "wrong": "Success Criterion 1.1.1 Non-text Content (Level AAA)",
+  "in_train": false,
+  "lp_right": -231.35,
+  "lp_wrong": -237.06,
+  "correct": true
+ },
+ {
+  "topic": "missing alt is a failure",
+  "right": "An img element without an alt attribute fails this success criterion.",
+  "wrong": "An img element without an alt attribute passes this success criterion.",
+  "in_train": false,
+  "lp_right": -154.13,
+  "lp_wrong": -148.38,
+  "correct": false
+ },
+ {
+  "topic": "empty alt for decoration",
+  "right": "Use an empty alt attribute for decorative images.",
+  "wrong": "Use a long alt attribute for decorative images.",
+  "in_train": false,
+  "lp_right": -115.98,
+  "lp_wrong": -113.5,
+  "correct": false
+ },
+ {
+  "topic": "image button name",
+  "right": "Each image button has a non-empty accessible name.",
+  "wrong": "Each image button has an empty accessible name.",
+  "in_train": false,
+  "lp_right": -121.83,
+  "lp_wrong": -91.97,
+  "correct": false
+ },
+ {
+  "topic": "spacer alt failure",
+  "right": "Providing alt=\"spacer\" for an image that should be ignored is a failure.",
+  "wrong": "Providing alt=\"spacer\" for an image that should be ignored is a success.",
+  "in_train": false,
+  "lp_right": -200.92,
+  "lp_wrong": -194.21,
+  "correct": false
+ },
+ {
+  "topic": "who benefits",
+  "right": "Text alternatives help people who are blind use a screen reader.",
+  "wrong": "Text alternatives help people who are blind use a mouse pointer.",
+  "in_train": false,
+  "lp_right": -123.07,
+  "lp_wrong": -121.78,
+  "correct": false
+ },
+ {
+  "topic": "CAPTCHA modes",
+  "right": "Provide alternative forms of CAPTCHA using output modes for different types of sensory perception.",
+  "wrong": "Provide alternative forms of CAPTCHA using output modes for the same type of sensory perception.",
+  "in_train": false,
+  "lp_right": -207.27,
+  "lp_wrong": -232.11,
+  "correct": true
+ },
+ {
+  "topic": "ACT outcome words",
+  "right": "This img element has an alt attribute, so it passes the rule.",
+  "wrong": "This img element has an alt attribute, so it fails the rule.",
+  "in_train": false,
+  "lp_right": -127.13,
+  "lp_wrong": -133.82,
+  "correct": true
+ },
+ {
+  "topic": "grammar: subject-verb",
+  "right": "Once upon a time, there was a little girl named Lily.",
+  "wrong": "Once upon a time, there were a little girl named Lily.",
+  "in_train": true,
+  "lp_right": -3.25,
+  "lp_wrong": -9.89,
+  "correct": true
+ },
+ {
+  "topic": "grammar: pronoun",
+  "right": "She was very happy and she smiled at her mom.",
+  "wrong": "She was very happy and her smiled at she mom.",
+  "in_train": false,
+  "lp_right": -39.08,
+  "lp_wrong": -57.03,
+  "correct": true
+ },
+ {
+  "topic": "grammar: word order",
+  "right": "The dog ran to the park to play with the ball.",
+  "wrong": "The dog ran the to park play to with ball the.",
+  "in_train": false,
+  "lp_right": -30.37,
+  "lp_wrong": -95.81,
+  "correct": true
+ },
+ {
+  "topic": "grammar: tense",
+  "right": "Yesterday, Tom went to the store with his dad.",
+  "wrong": "Yesterday, Tom goes to the store with his dad.",
+  "in_train": false,
+  "lp_right": -40.04,
+  "lp_wrong": -47.16,
+  "correct": true
+ }
+]
