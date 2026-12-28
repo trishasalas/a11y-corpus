@@ -1,0 +1,34 @@
+{
+  "_comment": "Word-frequency control for toy-1.1.1-ts70-decor.json: same setup, but the 50 added samples (train/samples/verdict-control.jsonl) are about car inspections, exams and software tests, with no image or accessibility content. Matched to the decorative samples in size (~4.2k vs 4.3k tokens) and verb counts (25 'passes', 35 'fails').",
+  "data_dir": "train/data/sc-1.1.1-ts70-verdict",
+  "out_dir": "train/runs/toy-1.1.1-ts70-verdict",
+  "model": {
+    "d_model": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": [
+    "heldout_tinystories"
+  ],
+  "keep_best": true,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+    "# Non-text Content",
+    "Once upon a time",
+    "A decorative image with alt text",
+    "## Passed Example",
+    "The alt attribute"
+  ],
+  "max_steps": 716
+}
