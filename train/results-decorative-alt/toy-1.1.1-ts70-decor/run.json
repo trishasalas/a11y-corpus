@@ -1,0 +1,63 @@
+{
+ "config": {
+  "_comment": "toy-1.1.1-ts70.json plus 50 authored decorative-image samples (train/samples/decorative-alt.jsonl, ~4.3k tokens). Same model, steps, stories and held-out docs; ACT rules kept whole.",
+  "data_dir": "train/data/sc-1.1.1-ts70-decor",
+  "out_dir": "train/runs/toy-1.1.1-ts70-decor",
+  "model": {
+   "d_model": 256,
+   "n_layers": 4,
+   "n_heads": 4,
+   "dropout": 0.1
+  },
+  "block_size": 256,
+  "batch_size": 16,
+  "grad_accum": 1,
+  "warmup_ratio": 0.05,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "weight_decay": 0.1,
+  "eval_every": 20,
+  "log_every": 10,
+  "extra_eval": [
+   "heldout_tinystories"
+  ],
+  "keep_best": true,
+  "seed": 0,
+  "sample_tokens": 80,
+  "prompts": [
+   "# Non-text Content",
+   "Once upon a time",
+   "A decorative image with alt text",
+   "## Passed Example",
+   "The alt attribute"
+  ],
+  "max_steps": 716,
+  "warmup_steps": 36
+ },
+ "params": 28915200,
+ "device": "cpu",
+ "data": {
+  "export": "exports/corpus_1.1.1.jsonl",
+  "export_sha256": "cf4ebeec8be7b945a20564ae70ac2f0b3599158dd172af4898f66ac4325763be",
+  "tokenizer": "database/tokenizer/gpt-neox-20b-olmo.json",
+  "eos_id": 50279,
+  "tokens_with_eos": {
+   "train": 212090,
+   "heldout": 10290,
+   "heldout_tinystories": 20326
+  }
+ },
+ "final": {
+  "step": 716,
+  "tokens_seen": 2932736,
+  "train_loss": 2.2093892264743236,
+  "heldout_loss": 2.8124892473220826,
+  "heldout_ppl": 16.651315916410578,
+  "heldout_tinystories_loss": 3.6460858236385296,
+  "elapsed_s": 1555.9,
+  "best_step": 716,
+  "best_heldout_loss": 2.8124892473220826
+ },
+ "wall_s": 1557.6,
+ "torch": "2.16.0+cu132"
+}

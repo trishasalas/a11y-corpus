@@ -71,10 +71,57 @@ sentence. So the model has learned that "image … alt … ___" is followed by
 "fails". That fits the counts but hasn't been tested yet: step 2 adds sentences
 that use "passes".
 
-## Next
+## Step 2: add the authored samples (nothing removed)
 
-Step 2 adds 50 authored decorative-image samples (`samples/decorative-alt.jsonl`,
-about 4.3k tokens) to the same setup, with nothing removed. They use "passes"
-and "fails" about equally. If the lean moves toward zero and the pass cases
-improve, while the fail cases stay right, the samples taught the distinction.
-If every answer just flips to "passes", they only taught the word.
+**Prediction, written before the run (2026-12-28):** pass cases rise from 2 to
+about 6 to 8 of 11, mostly the ones that look like the samples (decorative +
+empty alt, decorative + short accurate alt), while the CSS gradient, the
+diagram and "img has alt, so it passes the rule" stay wrong. Fail cases stay
+at 6 or 7 of 8, and the logo with wrong alt is the most likely to flip. The lean
+moves from −12 to between −3 and +3. The 1.1.1 held-out loss stays near 2.8.
+The likely shortcut is "decorative → passes unless a filler word is near".
+
+Step 2 adds the 50 authored decorative-image samples (`samples/decorative-alt.jsonl`,
+about 4.3k tokens, 2% of the training text) to the same setup, with nothing
+removed. The samples use "passes" and "fails" about equally.
+
+| model | "passes" is right | "fails" is right | lean | 1.1.1 held-out | story held-out |
+|---|---|---|---|---|---|
+| `toy-1.1.1-ts70` (PR 8) | 2 / 11 | 8 / 8 | −11.8 | 2.82 | 3.65 |
+| `toy-1.1.1-ts70-decor` (+ samples) | 6 / 11 | 6 / 8 | −0.5 | 2.81 | 3.65 |
+| `toy-stories-only` (control) | 9 / 11 | 0 / 8 | +3.2 | 11.7 | 3.35 |
+
+**The prediction held on the numbers.** Pass cases rose to 6 (predicted 6 to
+8), fail cases fell to 6 (predicted 6 or 7), the lean moved to −0.5 (predicted
+−3 to +3), and the held-out loss didn't change. The CSS gradient and "img has
+an alt, so it passes the rule" stayed wrong, as predicted.
+
+**It got the details wrong.** The shortcut predicted was "decorative → passes
+unless a filler word is near". That isn't what happened. The two fail cases
+that flipped were filler alt ("graphic" on a decorative badge) and a file name
+as alt. Both are exactly the cases the samples teach as failures. The logo with
+wrong alt, which was predicted to flip, stayed right.
+
+**The most important number is the size of each preference, not the score.**
+Before the samples, the model preferred one answer by 10 to 20 log-points per
+pair. After the samples, almost every pair is within ±2. The average preference
+is +0.8 on the fail-right pairs and −0.3 on the pass-right pairs, which is close
+to zero for both. The samples **cancelled the model's prior for "fails" rather
+than teaching it when an image passes**. It is now unsure about every image,
+which is better than being confidently wrong, but it is not judging the image.
+With margins this small, the 12 of 20 score is close to a coin toss.
+
+Other things the samples did:
+
+- **They show up word for word in its writing.** Prompted with "The alt
+  attribute", it continued with the template: "…so assistive technologies
+  ignore it. It passes Success Criterion 1.1.1." followed by
+  `<img src="/images/floorplan.png" …>`, which is a file name from the samples.
+  Fifty templated samples read about 14 times each are easy to memorize.
+- **They didn't hurt the rest.** The 1.1.1 held-out loss (2.81), the story loss
+  (3.65) and the original 15 probe pairs (12 of 15) all stayed the same.
+
+What this suggests: the bias comes from word frequency, as step 1 suggested.
+Adding the missing verb removes the bias. Fifty samples are not enough for a
+model this small to learn the rule behind the verb. Step 3 in the plan (both
+changes together) is likely to look like step 2, since step 1 changed nothing.

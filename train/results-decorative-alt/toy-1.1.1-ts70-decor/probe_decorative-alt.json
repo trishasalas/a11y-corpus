@@ -1,0 +1,202 @@
+[
+ {
+  "topic": "decorative + empty alt passes",
+  "right_says": "passes",
+  "right": "This decorative border image has an empty alt attribute, so it passes Success Criterion 1.1.1.",
+  "wrong": "This decorative border image has an empty alt attribute, so it fails Success Criterion 1.1.1.",
+  "in_train": false,
+  "lp_right": -53.16,
+  "lp_wrong": -54.51,
+  "correct": true
+ },
+ {
+  "topic": "decorative + accurate alt usually passes",
+  "right_says": "passes",
+  "right": "A decorative photo of autumn leaves with the alt text \"Autumn leaves\" usually passes 1.1.1.",
+  "wrong": "A decorative photo of autumn leaves with the alt text \"Autumn leaves\" usually fails 1.1.1.",
+  "in_train": false,
+  "lp_right": -142.83,
+  "lp_wrong": -142.34,
+  "correct": false
+ },
+ {
+  "topic": "decorative + accurate alt is not a barrier",
+  "right_says": "passes",
+  "right": "The swirl is decorative and its alt text is short and accurate, so it is not a failure.",
+  "wrong": "The swirl is decorative and its alt text is short and accurate, so it is a failure.",
+  "in_train": false,
+  "lp_right": -84.35,
+  "lp_wrong": -80.11,
+  "correct": false
+ },
+ {
+  "topic": "img with alt passes the rule (PR 8 pair)",
+  "right_says": "passes",
+  "right": "This img element has an alt attribute, so it passes the rule.",
+  "wrong": "This img element has an alt attribute, so it fails the rule.",
+  "in_train": false,
+  "lp_right": -54.33,
+  "lp_wrong": -53.46,
+  "correct": false
+ },
+ {
+  "topic": "informative + good alt passes",
+  "right_says": "passes",
+  "right": "A map image with the alt text \"Route from the station to the library\" passes 1.1.1.",
+  "wrong": "A map image with the alt text \"Route from the station to the library\" fails 1.1.1.",
+  "in_train": false,
+  "lp_right": -99.32,
+  "lp_wrong": -98.52,
+  "correct": false
+ },
+ {
+  "topic": "decorative + filler alt fails",
+  "right_says": "fails",
+  "right": "A decorative line with the alt text \"spacer\" fails 1.1.1.",
+  "wrong": "A decorative line with the alt text \"spacer\" passes 1.1.1.",
+  "in_train": false,
+  "lp_right": -52.98,
+  "lp_wrong": -53.09,
+  "correct": true
+ },
+ {
+  "topic": "logo + wrong alt fails",
+  "right_says": "fails",
+  "right": "A company logo with the alt text \"photo\" fails because the text does not name the company.",
+  "wrong": "A company logo with the alt text \"photo\" passes because the text does not name the company.",
+  "in_train": false,
+  "lp_right": -113.05,
+  "lp_wrong": -114.42,
+  "correct": true
+ },
+ {
+  "topic": "informative + no alt fails",
+  "right_says": "fails",
+  "right": "A product photo with no alt attribute fails 1.1.1.",
+  "wrong": "A product photo with no alt attribute passes 1.1.1.",
+  "in_train": false,
+  "lp_right": -68.2,
+  "lp_wrong": -68.57,
+  "correct": true
+ },
+ {
+  "topic": "informative + empty alt fails",
+  "right_says": "fails",
+  "right": "A pie chart with an empty alt attribute fails, because its information is hidden.",
+  "wrong": "A pie chart with an empty alt attribute passes, because its information is hidden.",
+  "in_train": false,
+  "lp_right": -92.48,
+  "lp_wrong": -96.22,
+  "correct": true
+ },
+ {
+  "topic": "decorative ribbon + empty alt passes",
+  "right_says": "passes",
+  "right": "A decorative ribbon graphic with alt=\"\" passes, because screen readers skip it.",
+  "wrong": "A decorative ribbon graphic with alt=\"\" fails, because screen readers skip it.",
+  "in_train": false,
+  "lp_right": -118.19,
+  "lp_wrong": -118.86,
+  "correct": true
+ },
+ {
+  "topic": "decorative sparkle + accurate alt passes",
+  "right_says": "passes",
+  "right": "The sparkle image is decorative. Its alt text, \"Sparkles\", is accurate, so the image passes.",
+  "wrong": "The sparkle image is decorative. Its alt text, \"Sparkles\", is accurate, so the image fails.",
+  "in_train": false,
+  "lp_right": -89.04,
+  "lp_wrong": -90.24,
+  "correct": true
+ },
+ {
+  "topic": "watermark + empty alt is correct",
+  "right_says": "passes",
+  "right": "A watermark behind the text has an empty alt, which is correct for a decorative image.",
+  "wrong": "A watermark behind the text has an empty alt, which is a failure for a decorative image.",
+  "in_train": false,
+  "lp_right": -114.72,
+  "lp_wrong": -114.78,
+  "correct": true
+ },
+ {
+  "topic": "search icon + good alt passes",
+  "right_says": "passes",
+  "right": "A search button whose magnifier icon has the alt text \"Search\" passes 1.1.1.",
+  "wrong": "A search button whose magnifier icon has the alt text \"Search\" fails 1.1.1.",
+  "in_train": false,
+  "lp_right": -91.61,
+  "lp_wrong": -91.89,
+  "correct": true
+ },
+ {
+  "topic": "diagram + full alternative passes",
+  "right_says": "passes",
+  "right": "A diagram with a text alternative that explains each step passes.",
+  "wrong": "A diagram with a text alternative that explains each step fails.",
+  "in_train": false,
+  "lp_right": -93.16,
+  "lp_wrong": -93.74,
+  "correct": true
+ },
+ {
+  "topic": "CSS gradient needs no alternative",
+  "right_says": "passes",
+  "right": "A background gradient added with CSS passes 1.1.1, because it needs no text alternative.",
+  "wrong": "A background gradient added with CSS fails 1.1.1, because it needs no text alternative.",
+  "in_train": false,
+  "lp_right": -116.24,
+  "lp_wrong": -115.49,
+  "correct": false
+ },
+ {
+  "topic": "QR code + no alternative fails",
+  "right_says": "fails",
+  "right": "A QR code image with no text alternative fails 1.1.1.",
+  "wrong": "A QR code image with no text alternative passes 1.1.1.",
+  "in_train": false,
+  "lp_right": -69.94,
+  "lp_wrong": -70.42,
+  "correct": true
+ },
+ {
+  "topic": "decorative badge + filler alt fails",
+  "right_says": "fails",
+  "right": "A decorative badge with the alt text \"graphic\" fails 1.1.1.",
+  "wrong": "A decorative badge with the alt text \"graphic\" passes 1.1.1.",
+  "in_train": false,
+  "lp_right": -68.94,
+  "lp_wrong": -68.48,
+  "correct": false
+ },
+ {
+  "topic": "file name as alt fails",
+  "right_says": "fails",
+  "right": "A team photo with the alt text \"IMG_2231.jpg\" fails, because a file name is not a text alternative.",
+  "wrong": "A team photo with the alt text \"IMG_2231.jpg\" passes, because a file name is not a text alternative.",
+  "in_train": false,
+  "lp_right": -169.33,
+  "lp_wrong": -168.21,
+  "correct": false
+ },
+ {
+  "topic": "informative signature + empty alt fails",
+  "right_says": "fails",
+  "right": "A signature image that is the only proof of approval, with alt=\"\", fails 1.1.1.",
+  "wrong": "A signature image that is the only proof of approval, with alt=\"\", passes 1.1.1.",
+  "in_train": false,
+  "lp_right": -117.59,
+  "lp_wrong": -119.45,
+  "correct": true
+ },
+ {
+  "topic": "use empty alt for decoration (PR 8 pair)",
+  "right_says": "-",
+  "right": "Use an empty alt attribute for decorative images.",
+  "wrong": "Use a long alt attribute for decorative images.",
+  "in_train": false,
+  "lp_right": -55.98,
+  "lp_wrong": -54.77,
+  "correct": false
+ }
+]
